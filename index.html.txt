@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#06070a" />
+<meta name="description" content="EVUDO Cinema — discover movies, TV series and Korean dramas. Get your download link in Telegram." />
+<title>EVUDO Cinema — Your Cinema. Your World.</title>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090b0f'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial' font-size='34' font-weight='bold' fill='%23d9b77a'%3EE%3C/text%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================================
+   EVUDO CINEMA — STYLESHEET
+   1. Design tokens
+   2. Base / reset
+   3. Buttons & utilities
+   4. Navigation
+   5. Hero
+   6. Sections, grids & cards
+   7. Search & category filters
+   8. Footer
+   9. Modals (details / episode / download)
+  10. Preloader
+  11. Responsive breakpoints
+   ========================================================================= */
+
+/* ------------------------------ 1. TOKENS ------------------------------ */
+:root{
+  --bg:            #06070a;
+  --bg-elev:       #0b0d12;
+  --surface:       #11141a;
+  --surface-2:     #161a22;
+
+  --line:          rgba(255,255,255,.075);
+  --line-gold:     rgba(217,183,122,.30);
+
+  --gold:          #d9b77a;
+  --gold-light:    #f6e6c2;
+  --gold-deep:     #a8843f;
+
+  --text:          #f4f5f7;
+  --muted:         #98a0ad;
+
+  --radius:        20px;
+  --radius-sm:     14px;
+  --shadow:        0 26px 70px rgba(0,0,0,.65);
+
+  --max:           1240px;
+
+  --font-display:  'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body:     'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --gold-grad:     linear-gradient(135deg, #f6e6c2 0%, #d9b77a 48%, #b8934a 100%);
+  --ease:          cubic-bezier(.4,0,.2,1);
+}
+
+/* ------------------------------ 2. BASE -------------------------------- */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body{
+  margin:0;
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.no-scroll{ overflow:hidden; }
+img{ max-width:100%; display:block; }
+button{ font:inherit; color:inherit; }
+a{ color:inherit; text-decoration:none; }
+h1,h2,h3,h4{ font-family:var(--font-display); line-height:1.15; margin:0; letter-spacing:-.01em; }
+p{ margin:0; }
+ul{ margin:0; padding:0; list-style:none; }
+:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; border-radius:8px; }
+
+::-webkit-scrollbar{ width:10px; height:10px; }
+::-webkit-scrollbar-track{ background:#080a0e; }
+::-webkit-scrollbar-thumb{ background:#242a34; border-radius:99px; }
+::-webkit-scrollbar-thumb:hover{ background:#39414f; }
+
+.container{ width:100%; max-width:var(--max); margin:0 auto; padding:0 22px; }
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+  overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+
+/* ------------------------------ 3. BUTTONS ----------------------------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  border:0; cursor:pointer; border-radius:999px;
+  padding:15px 28px; font-family:var(--font-body); font-weight:600;
+  font-size:.94rem; letter-spacing:.02em; text-align:center;
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease),
+             background .3s var(--ease), color .3s var(--ease), opacity .3s var(--ease);
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{ transform:scale(.985); }
+
+.btn-gold{
+  background:var(--gold-grad);
+  color:#14100a;
+  box-shadow:0 12px 32px rgba(217,183,122,.22);
+}
+.btn-gold:hover:not(:disabled):not(.locked){
+  transform:translateY(-2px);
+  box-shadow:0 18px 44px rgba(217,183,122,.36);
+}
+
+.btn-ghost{
+  background:rgba(255,255,255,.05);
+  color:var(--text);
+  border:1px solid var(--line);
+}
+.btn-ghost:hover{ background:rgba(255,255,255,.09); border-color:var(--line-gold); }
+
+.btn-block{ width:100%; }
+.btn-sm{ padding:11px 16px; font-size:.76rem; letter-spacing:.09em; text-transform:uppercase; }
+
+.btn:disabled, .btn[aria-disabled="true"].locked{
+  background:rgba(255,255,255,.055);
+  color:#6f7784;
+  box-shadow:none;
+  cursor:not-allowed;
+  border:1px solid var(--line);
+  transform:none;
+}
+
+.btn.is-ready{ animation:goldPulse 2.1s infinite; }
+@keyframes goldPulse{
+  0%,100%{ box-shadow:0 0 0 0 rgba(217,183,122,.5); }
+  55%    { box-shadow:0 0 0 16px rgba(217,183,122,0); }
+}
+
+/* ------------------------------ 4. NAVIGATION -------------------------- */
+.nav{ position:fixed; inset:0 0 auto 0; z-index:70; }
+.nav::before{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(6,7,10,.94), rgba(6,7,10,.55) 70%, rgba(6,7,10,0));
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid transparent;
+  opacity:0; transition:opacity .35s var(--ease), border-color .35s var(--ease);
+  pointer-events:none;
+}
+.nav.scrolled::before{ opacity:1; border-bottom-color:var(--line); }
+
+.nav-inner{
+  position:relative; z-index:1;
+  max-width:var(--max); margin:0 auto; padding:0 22px;
+  height:78px; display:flex; align-items:center; gap:20px;
+}
+
+.logo{ display:flex; flex-direction:column; line-height:1; user-select:none; }
+.logo-main{
+  font-family:var(--font-display); font-weight:800; font-size:1.32rem;
+  letter-spacing:.30em; background:var(--gold-grad);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  padding-right:.30em;
+}
+.logo-sub{
+  font-size:.57rem; letter-spacing:.66em; color:var(--muted);
+  margin-top:5px; padding-right:.66em;
+}
+
+.nav-links{ display:flex; align-items:center; gap:4px; margin-left:auto; }
+.nav-link{
+  padding:10px 15px; border-radius:999px; font-size:.885rem;
+  color:#c8ced8; transition:color .25s var(--ease), background .25s var(--ease);
+  white-space:nowrap;
+}
+.nav-link:hover{ color:#fff; background:rgba(255,255,255,.06); }
+.nav-tg{
+  margin-left:10px; padding:11px 20px; font-size:.82rem;
+  border-radius:999px; background:var(--gold-grad); color:#14100a;
+  font-weight:600; white-space:nowrap;
+  box-shadow:0 8px 24px rgba(217,183,122,.22);
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.nav-tg:hover{ transform:translateY(-2px); box-shadow:0 14px 32px rgba(217,183,122,.34); }
+
+.nav-toggle{
+  display:none; flex-direction:column; justify-content:center; gap:5px;
+  width:44px; height:44px; margin-left:auto; padding:0 11px;
+  background:rgba(255,255,255,.05); border:1px solid var(--line);
+  border-radius:12px; cursor:pointer;
+}
+.nav-toggle span{
+  display:block; height:2px; width:100%; background:var(--gold-light);
+  border-radius:2px; transition:transform .3s var(--ease), opacity .3s var(--ease);
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+/* ------------------------------ 5. HERO -------------------------------- */
+.hero{
+  position:relative; isolation:isolate; overflow:hidden;
+  min-height:92vh; display:flex; align-items:center;
+  padding:150px 0 100px;
+}
+.hero::before{
+  content:''; position:absolute; inset:0; z-index:-2;
+  background:
+    radial-gradient(900px 520px at 12% 18%, rgba(217,183,122,.17), transparent 66%),
+    radial-gradient(760px 520px at 88% 8%,  rgba(74,102,180,.16), transparent 62%),
+    radial-gradient(1100px 620px at 50% 112%, rgba(217,183,122,.11), transparent 72%),
+    linear-gradient(180deg, #0a0c11 0%, #06070a 100%);
+}
+.hero::after{
+  content:''; position:absolute; inset:0; z-index:-1;
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(circle at 50% 38%, #000 0%, transparent 72%);
+          mask-image:radial-gradient(circle at 50% 38%, #000 0%, transparent 72%);
+  pointer-events:none;
+}
+
+.hero-content{ position:relative; z-index:2; max-width:840px; }
+
+.hero-kicker{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:8px 18px; border-radius:999px;
+  border:1px solid var(--line-gold); background:rgba(217,183,122,.08);
+  font-size:.70rem; letter-spacing:.30em; text-transform:uppercase;
+  color:var(--gold-light);
+}
+.hero-kicker::before{
+  content:''; width:6px; height:6px; border-radius:50%;
+  background:var(--gold); box-shadow:0 0 12px var(--gold);
+}
+
+.hero h1{
+  font-size:clamp(2.35rem, 7.2vw, 5.1rem);
+  font-weight:800; letter-spacing:-.025em;
+  margin:26px 0 20px; text-wrap:balance;
+}
+.hero h1 .gold{
+  background:var(--gold-grad);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.hero p.lead{
+  color:var(--muted); font-size:clamp(.98rem, 1.7vw, 1.13rem);
+  max-width:610px; line-height:1.8;
+}
+.hero-actions{ display:flex; flex-wrap:wrap; gap:14px; margin-top:38px; }
+
+.hero-stats{
+  display:flex; flex-wrap:wrap; gap:34px; margin-top:56px;
+  padding-top:28px; border-top:1px solid var(--line);
+}
+.hero-stat b{
+  display:block; font-family:var(--font-display); font-size:1.4rem;
+  color:var(--gold-light); font-weight:700;
+}
+.hero-stat span{ font-size:.75rem; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+
+/* ------------------------------ 6. SECTIONS & CARDS -------------------- */
+.section{ position:relative; padding:76px 0; }
+.section-head{
+  display:flex; align-items:flex-end; justify-content:space-between;
+  gap:22px; margin-bottom:34px; flex-wrap:wrap;
+}
+.section-title{ font-size:clamp(1.45rem, 3vw, 2.05rem); font-weight:700; }
+.section-title .accent{ color:var(--gold); }
+.section-sub{ color:var(--muted); font-size:.90rem; margin-top:8px; }
+
+.grid{
+  display:grid; gap:26px 20px;
+  grid-template-columns:repeat(auto-fill, minmax(188px, 1fr));
+}
+
+.card{
+  position:relative; display:flex; flex-direction:column;
+  border-radius:var(--radius); border:1px solid transparent;
+  background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0));
+  transition:transform .38s var(--ease), border-color .38s var(--ease),
+             background .38s var(--ease), box-shadow .38s var(--ease);
+  overflow:hidden;
+}
+.card:hover{
+  transform:translateY(-9px);
+  border-color:var(--line-gold);
+  background:linear-gradient(180deg, rgba(217,183,122,.085), rgba(255,255,255,.008));
+  box-shadow:0 24px 56px rgba(0,0,0,.62);
+}
+
+.card-poster{
+  position:relative; display:block; width:100%; padding:0; border:0;
+  aspect-ratio:2 / 3; background:#0d1015; cursor:pointer; overflow:hidden;
+  border-radius:calc(var(--radius) - 2px);
+}
+.card-poster img{
+  width:100%; height:100%; object-fit:cover;
+  transition:transform .7s var(--ease);
+}
+.card:hover .card-poster img{ transform:scale(1.06); }
+
+.card-poster::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%);
+  opacity:0; transition:opacity .4s var(--ease); pointer-events:none;
+}
+.card:hover .card-poster::after{ opacity:1; }
+
+.card-badge{
+  position:absolute; top:10px; left:10px; z-index:2;
+  padding:4px 11px; border-radius:999px;
+  font-size:.63rem; font-weight:600; letter-spacing:.11em; text-transform:uppercase;
+  color:var(--gold-light); background:rgba(6,7,10,.74);
+  border:1px solid var(--line-gold);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+}
+.card-badge.alt{
+  left:auto; right:10px;
+  color:#dfe6f2; border-color:rgba(255,255,255,.18);
+}
+
+.card-body{
+  display:flex; flex-direction:column; gap:9px;
+  padding:15px 6px 8px; flex:1;
+}
+.card-title{
+  font-family:var(--font-display); font-size:.97rem; font-weight:600;
+  line-height:1.32; text-align:left; background:none; border:0; padding:0;
+  color:var(--text); cursor:pointer; transition:color .25s var(--ease);
+}
+.card-title:hover{ color:var(--gold-light); }
+.card-meta{ display:flex; flex-wrap:wrap; gap:6px; }
+.card-meta span{
+  font-size:.68rem; letter-spacing:.03em; color:var(--muted);
+  padding:2px 9px; border-radius:999px;
+  background:rgba(255,255,255,.045); border:1px solid var(--line);
+}
+.card-cta{ margin-top:auto; width:100%; }
+
+/* ------------------------------ 7. SEARCH & FILTERS -------------------- */
+.library-toolbar{
+  display:flex; flex-wrap:wrap; gap:16px; align-items:center;
+  margin-bottom:26px;
+}
+.search-wrap{ position:relative; flex:1 1 260px; max-width:440px; }
+.search-icon{
+  position:absolute; left:17px; top:50%; transform:translateY(-50%);
+  color:var(--muted); pointer-events:none; display:flex;
+}
+.search-input{
+  width:100%; padding:15px 20px 15px 48px;
+  border-radius:999px; border:1px solid var(--line);
+  background:rgba(255,255,255,.04); color:var(--text);
+  font-family:var(--font-body); font-size:.92rem;
+  transition:border-color .25s var(--ease), background .25s var(--ease), box-shadow .25s var(--ease);
+}
+.search-input::placeholder{ color:#6d7481; }
+.search-input:focus{
+  outline:none; border-color:var(--line-gold);
+  background:rgba(255,255,255,.065);
+  box-shadow:0 0 0 4px rgba(217,183,122,.10);
+}
+
+.chips{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:30px; }
+.chip{
+  padding:9px 19px; border-radius:999px; cursor:pointer;
+  border:1px solid var(--line); background:rgba(255,255,255,.03);
+  color:#c3c9d3; font-size:.82rem; font-weight:500;
+  transition:all .25s var(--ease); white-space:nowrap;
+}
+.chip:hover{ border-color:var(--line-gold); color:#fff; }
+.chip.is-active{
+  background:var(--gold-grad); color:#14100a;
+  border-color:transparent; font-weight:600;
+  box-shadow:0 8px 22px rgba(217,183,122,.22);
+}
+
+.empty{
+  grid-column:1 / -1; text-align:center; padding:70px 24px;
+  border:1px dashed rgba(255,255,255,.12); border-radius:22px;
+  background:rgba(255,255,255,.018);
+}
+.empty h3{ font-size:1.15rem; margin-bottom:8px; color:var(--gold-light); }
+.empty p{ color:var(--muted); font-size:.9rem; max-width:420px; margin:0 auto; }
+
+/* ------------------------------ 8. FOOTER ------------------------------ */
+.footer{
+  margin-top:50px; padding:64px 0 30px;
+  border-top:1px solid var(--line);
+  background:linear-gradient(180deg, #080a0e 0%, #040507 100%);
+}
+.footer-grid{
+  display:grid; gap:38px;
+  grid-template-columns:1.4fr 1fr 1fr;
+  align-items:start;
+}
+.footer-about p{ color:var(--muted); font-size:.88rem; margin-top:18px; max-width:360px; line-height:1.8; }
+.footer h4{
+  font-size:.76rem; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:16px; font-weight:600;
+}
+.footer-links li{ margin-bottom:11px; }
+.footer-links a{ color:var(--muted); font-size:.88rem; transition:color .25s var(--ease); }
+.footer-links a:hover{ color:var(--gold-light); }
+.footer-bottom{
+  margin-top:46px; padding-top:24px; border-top:1px solid var(--line);
+  display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between;
+  font-size:.78rem; color:#727986;
+}
+.footer-bottom b{ color:var(--gold); font-weight:600; }
+
+/* ------------------------------ 9. MODALS ------------------------------ */
+.modal{
+  position:fixed; inset:0; z-index:100;
+  display:flex; align-items:center; justify-content:center;
+  padding:20px;
+  opacity:0; visibility:hidden;
+  transition:opacity .28s var(--ease), visibility .28s var(--ease);
+}
+.modal.is-open{ opacity:1; visibility:visible; }
+
+.modal-backdrop{
+  position:absolute; inset:0;
+  background:rgba(3,4,6,.80);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+}
+
+.modal-panel{
+  position:relative; width:100%; max-width:540px; max-height:90vh;
+  overflow-y:auto; overscroll-behavior:contain;
+  padding:30px; border-radius:26px;
+  background:linear-gradient(180deg, #13161d 0%, #0b0d12 100%);
+  border:1px solid var(--line-gold);
+  box-shadow:var(--shadow);
+  transform:translateY(20px) scale(.985);
+  transition:transform .34s var(--ease);
+}
+.modal.is-open .modal-panel{ transform:none; }
+.modal-panel.wide{ max-width:800px; }
+
+.modal-close{
+  position:absolute; top:14px; right:14px; z-index:3;
+  width:40px; height:40px; border-radius:50%;
+  display:grid; place-items:center;
+  background:rgba(255,255,255,.055); border:1px solid var(--line);
+  color:#cfd5df; cursor:pointer; font-size:1.2rem; line-height:1;
+  transition:background .25s var(--ease), color .25s var(--ease), transform .25s var(--ease);
+}
+.modal-close:hover{ background:rgba(217,183,122,.16); color:var(--gold-light); transform:rotate(90deg); }
+
+.modal-kicker{
+  display:inline-block; font-size:.66rem; letter-spacing:.26em;
+  text-transform:uppercase; color:var(--gold); margin-bottom:10px;
+}
+.modal-title{ font-size:1.5rem; font-weight:700; padding-right:44px; }
+.modal-sub{ color:var(--muted); font-size:.87rem; margin-top:8px; }
+
+/* --- details modal --- */
+.details-grid{ display:grid; grid-template-columns:220px 1fr; gap:26px; margin-top:22px; }
+.details-poster{
+  border-radius:16px; overflow:hidden; aspect-ratio:2/3;
+  border:1px solid var(--line); background:#0d1015;
+}
+.details-poster img{ width:100%; height:100%; object-fit:cover; }
+.details-info h2{ font-size:1.6rem; margin-bottom:12px; }
+.details-overview{ color:var(--muted); font-size:.9rem; line-height:1.8; margin-bottom:20px; }
+
+.meta-list{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:0 0 24px; }
+.meta-list > div{
+  padding:11px 14px; border-radius:12px;
+  background:rgba(255,255,255,.035); border:1px solid var(--line);
+}
+.meta-list dt{ font-size:.64rem; letter-spacing:.16em; text-transform:uppercase; color:#7d8593; }
+.meta-list dd{ margin:4px 0 0; font-size:.85rem; color:var(--text); font-weight:500; }
+
+/* --- episode picker --- */
+.field-label{
+  display:block; font-size:.68rem; letter-spacing:.2em; text-transform:uppercase;
+  color:#8a919f; margin:22px 0 10px;
+}
+.select{
+  width:100%; padding:14px 18px; border-radius:14px;
+  border:1px solid var(--line); background:rgba(255,255,255,.045);
+  color:var(--text); font-family:var(--font-body); font-size:.92rem;
+  cursor:pointer; appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d9b77a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 18px center;
+}
+.select:focus{ outline:none; border-color:var(--line-gold); }
+.select option{ background:#12151c; color:#f4f5f7; }
+
+.quality-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.quality-btn{
+  padding:15px 10px; border-radius:14px; cursor:pointer;
+  border:1px solid var(--line); background:rgba(255,255,255,.035);
+  color:#c3c9d3; font-weight:600; font-size:.9rem;
+  transition:all .25s var(--ease);
+}
+.quality-btn small{ display:block; font-weight:400; font-size:.68rem; color:#7d8593; margin-top:3px; letter-spacing:.05em; }
+.quality-btn:hover{ border-color:var(--line-gold); color:#fff; }
+.quality-btn.is-active{
+  background:var(--gold-grad); color:#14100a; border-color:transparent;
+  box-shadow:0 10px 26px rgba(217,183,122,.24);
+}
+.quality-btn.is-active small{ color:rgba(20,16,10,.65); }
+
+/* --- download modal --- */
+.dl-steps{ margin-top:24px; }
+.dl-note{
+  font-size:.78rem; color:#7f8794; text-align:center;
+  margin-top:12px; line-height:1.6;
+}
+
+.countdown{ display:flex; flex-direction:column; align-items:center; padding:8px 0 24px; }
+.ring-wrap{ position:relative; width:132px; height:132px; }
+.ring{ width:100%; height:100%; transform:rotate(-90deg); }
+.ring circle{ fill:none; stroke-width:8; stroke-linecap:round; }
+.ring-bg{ stroke:rgba(255,255,255,.07); }
+.ring-fg{
+  stroke:var(--gold);
+  stroke-dasharray:339.292;
+  stroke-dashoffset:0;
+  transition:stroke-dashoffset .28s linear;
+  filter:drop-shadow(0 0 8px rgba(217,183,122,.55));
+}
+.count-num{
+  position:absolute; inset:0; display:grid; place-items:center;
+  font-family:var(--font-display); font-size:2.05rem; font-weight:700;
+  color:var(--gold-light);
+}
+.count-label{
+  margin-top:14px; font-size:.72rem; letter-spacing:.2em;
+  text-transform:uppercase; color:#8a919f;
+}
+
+.dl-unlock{ margin-top:22px; padding-top:24px; border-top:1px solid var(--line); }
+.unlock-title{
+  text-align:center; font-family:var(--font-display); font-weight:600;
+  font-size:.80rem; letter-spacing:.20em; text-transform:uppercase;
+  color:#7d8593; margin-bottom:14px; transition:color .3s var(--ease);
+}
+.unlock-title.is-ready{
+  color:var(--gold-light); font-size:.92rem;
+  text-shadow:0 0 26px rgba(217,183,122,.55);
+}
+.hint{ font-size:.76rem; color:#7f8794; text-align:center; margin-top:12px; line-height:1.6; }
+
+/* ------------------------------ 10. PRELOADER -------------------------- */
+#preloader{
+  position:fixed; inset:0; z-index:999;
+  display:grid; place-items:center;
+  background:radial-gradient(circle at 50% 40%, #0d1015, #050609 70%);
+  transition:opacity .6s var(--ease), visibility .6s var(--ease);
+}
+#preloader.is-hidden{ opacity:0; visibility:hidden; }
+.pre-inner{ display:flex; flex-direction:column; align-items:center; gap:22px; }
+.pre-logo{
+  font-family:var(--font-display); font-weight:800; font-size:1.5rem;
+  letter-spacing:.42em; padding-right:.42em;
+  background:var(--gold-grad);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation:preFade 2.4s ease-in-out infinite;
+}
+.pre-sub{ font-size:.58rem; letter-spacing:.72em; color:#6f7683; padding-right:.72em; }
+.pre-bar{
+  width:170px; height:2px; border-radius:2px; overflow:hidden;
+  background:rgba(255,255,255,.09);
+}
+.pre-bar::after{
+  content:''; display:block; height:100%; width:40%;
+  background:var(--gold-grad); border-radius:2px;
+  animation:preSlide 1.15s cubic-bezier(.65,0,.35,1) infinite;
+}
+@keyframes preSlide{ 0%{ transform:translateX(-110%);} 100%{ transform:translateX(280%);} }
+@keyframes preFade{ 0%,100%{ opacity:1;} 50%{ opacity:.55;} }
+
+/* ------------------------------ REVEAL -------------------------------- */
+.reveal{ opacity:0; transform:translateY(26px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.is-visible{ opacity:1; transform:none; }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.01ms !important; animation-iteration-count:1 !important;
+     transition-duration:.01ms !important; scroll-behavior:auto !important; }
+  .reveal{ opacity:1; transform:none; }
+}
+
+/* ------------------------------ 11. RESPONSIVE ------------------------- */
+@media (max-width: 900px){
+  .nav-toggle{ display:flex; }
+  .nav-links{
+    position:absolute; top:78px; left:14px; right:14px;
+    flex-direction:column; align-items:stretch; gap:4px;
+    padding:14px; border-radius:22px;
+    background:linear-gradient(180deg, #12151c, #0b0d12);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    opacity:0; visibility:hidden; transform:translateY(-12px);
+    transition:opacity .28s var(--ease), transform .28s var(--ease), visibility .28s var(--ease);
+  }
+  .nav-links.is-open{ opacity:1; visibility:visible; transform:none; }
+  .nav-link{ padding:13px 16px; border-radius:14px; font-size:.95rem; }
+  .nav-tg{ margin:8px 0 0; text-align:center; padding:14px 20px; }
+
+  .hero{ min-height:auto; padding:130px 0 76px; }
+  .hero-stats{ gap:26px; }
+
+  .details-grid{ grid-template-columns:1fr; }
+  .details-poster{ max-width:190px; }
+  .footer-grid{ grid-template-columns:1fr 1fr; }
+  .footer-about{ grid-column:1 / -1; }
+}
+
+@media (max-width: 640px){
+  .container{ padding:0 16px; }
+  .nav-inner{ padding:0 16px; height:72px; }
+  .nav-links{ top:72px; }
+
+  .section{ padding:56px 0; }
+  .grid{ grid-template-columns:repeat(auto-fill, minmax(142px, 1fr)); gap:18px 12px; }
+  .card-body{ padding:12px 4px 6px; }
+  .card-title{ font-size:.88rem; }
+  .card-cta{ font-size:.70rem; padding:10px 12px; }
+
+  .hero h1{ font-size:clamp(2rem, 9vw, 2.9rem); }
+  .hero-actions .btn{ flex:1 1 100%; }
+  .hero-stats{ gap:22px; }
+  .hero-stat b{ font-size:1.2rem; }
+
+  .modal{ padding:12px; align-items:flex-end; }
+  .modal-panel{ padding:24px 20px; border-radius:22px; max-height:92vh; }
+  .modal-title{ font-size:1.3rem; }
+  .meta-list{ grid-template-columns:1fr; }
+  .footer-grid{ grid-template-columns:1fr; }
+  .footer-bottom{ flex-direction:column; }
+  .library-toolbar{ gap:12px; }
+  .search-wrap{ max-width:none; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= PRELOADER ================= -->
+<div id="preloader" aria-hidden="true">
+  <div class="pre-inner">
+    <div class="pre-logo">EVUDO</div>
+    <div class="pre-sub">CINEMA</div>
+    <div class="pre-bar"></div>
+  </div>
+</div>
+
+<!-- ================= NAVIGATION ================= -->
+<header class="nav" id="siteNav">
+  <div class="nav-inner">
+    <a href="#home" class="logo" aria-label="EVUDO Cinema home">
+      <span class="logo-main">EVUDO</span>
+      <span class="logo-sub">CINEMA</span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a class="nav-link" href="#home">Home</a>
+      <a class="nav-link" href="#featured">Movies</a>
+      <a class="nav-link" href="#series">TV Series</a>
+      <a class="nav-link" href="#library" data-filter-link="Animation">Animation</a>
+      <a class="nav-link" href="#library" data-focus-search="1">Search</a>
+      <a class="nav-tg" href="https://t.me/Evudosreachbot" target="_blank" rel="noopener noreferrer">Telegram Bot</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-kicker">EVUDO CINEMA</span>
+        <h1>YOUR CINEMA.<br><span class="gold">YOUR WORLD.</span></h1>
+        <p class="lead">
+          Discover movies, TV series, Korean dramas and animation in one beautifully curated
+          library. Pick a title, unlock your link, and receive your file instantly through
+          our Telegram bot.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#featured" class="btn btn-gold">Explore Movies</a>
+          <a href="https://t.me/Evudosreachbot" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            Open Telegram Bot
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat"><b id="statTitles">4</b><span>Titles</span></div>
+          <div class="hero-stat"><b>HD</b><span>Quality</span></div>
+          <div class="hero-stat"><b>15s</b><span>Link Unlock</span></div>
+          <div class="hero-stat"><b>24/7</b><span>Telegram Delivery</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURED MOVIES ================= -->
+  <section class="section reveal" id="featured">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Featured <span class="accent">Movies</span></h2>
+          <p class="section-sub">Hand-picked titles ready to deliver to your Telegram.</p>
+        </div>
+        <a href="#library" class="btn btn-ghost btn-sm">View All</a>
+      </div>
+      <div class="grid" id="featuredGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= TV SERIES ================= -->
+  <section class="section reveal" id="series">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">TV Series &amp; <span class="accent">Dramas</span></h2>
+          <p class="section-sub">Episode-by-episode delivery with selectable quality.</p>
+        </div>
+      </div>
+      <div class="grid" id="seriesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= LIBRARY / SEARCH ================= -->
+  <section class="section reveal" id="library">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Browse the <span class="accent">Library</span></h2>
+          <p class="section-sub">Search by title, category or language — then filter instantly.</p>
+        </div>
+      </div>
+
+      <div class="library-toolbar">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <label class="sr-only" for="searchInput">Search movies, series, categories or languages</label>
+          <input type="search" id="searchInput" class="search-input"
+                 placeholder="Search movies, series, categories…" autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="chips" id="filterChips" role="group" aria-label="Category filters"></div>
+
+      <div class="grid" id="libraryGrid"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="#home" class="logo" aria-label="EVUDO Cinema home">
+          <span class="logo-main">EVUDO</span>
+          <span class="logo-sub">CINEMA</span>
+        </a>
+        <p>
+          EVUDO Cinema is a discovery platform for movies, TV series and dramas.
+          Files are delivered privately through our Telegram bot — the website itself
+          never hosts or streams any media.
+        </p>
+      </div>
+
+      <div>
+        <h4>Browse</h4>
+        <ul class="footer-links">
+          <li><a href="#featured">Movies</a></li>
+          <li><a href="#series">TV Series</a></li>
+          <li><a href="#library">Korean Dramas</a></li>
+          <li><a href="#library">Animation</a></li>
+          <li><a href="#library">Sinhala Dubbed</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Connect</h4>
+        <ul class="footer-links">
+          <li><a href="https://t.me/Evudosreachbot" target="_blank" rel="noopener noreferrer">Telegram Bot</a></li>
+          <li><a href="https://t.me/Evudosreachbot" target="_blank" rel="noopener noreferrer">@Evudosreachbot</a></li>
+          <li><a href="#home">Back to Top</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2025</span> EVUDO CINEMA. All rights reserved.</span>
+      <span>Designed &amp; developed by <b>EVUDO</b></span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     MODAL 1 — TITLE DETAILS
+     ============================================================ -->
+<div class="modal" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel wide">
+    <button class="modal-close" data-close aria-label="Close details">&times;</button>
+    <div id="detailsBody"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MODAL 2 — HIMANTHARA EPISODE PICKER
+     ============================================================ -->
+<div class="modal" id="episodeModal" role="dialog" aria-modal="true" aria-labelledby="episodeTitle" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel">
+    <button class="modal-close" data-close aria-label="Close episode selector">&times;</button>
+
+    <span class="modal-kicker">TV SERIES</span>
+    <h2 class="modal-title" id="episodeTitle">Himanthara</h2>
+    <p class="modal-sub">Choose your episode and quality. Your Telegram link is generated automatically.</p>
+
+    <label class="field-label" for="episodeSelect">Episode</label>
+    <select class="select" id="episodeSelect"></select>
+
+    <span class="field-label">Quality</span>
+    <div class="quality-row" id="qualityRow" role="group" aria-label="Select quality">
+      <button type="button" class="quality-btn is-active" data-quality="480p">
+        480p <small>Standard</small>
+      </button>
+      <button type="button" class="quality-btn" data-quality="HD">
+        HD <small>High Quality</small>
+      </button>
+    </div>
+
+    <div style="margin-top:26px">
+      <button type="button" class="btn btn-gold btn-block" id="episodeContinue">
+        GET DOWNLOAD LINK
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     MODAL 3 — DOWNLOAD / ADVERTISEMENT UNLOCK
+     ============================================================ -->
+<div class="modal" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="dlTitle" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel">
+    <button class="modal-close" data-close aria-label="Close download window">&times;</button>
+
+    <span class="modal-kicker">STEP 1 OF 2</span>
+    <h2 class="modal-title" id="dlTitle">Download Link</h2>
+    <p class="modal-sub" id="dlSub">Open the advertisement, wait for the countdown, then continue to Telegram.</p>
+
+    <!-- Step 1 -->
+    <div class="dl-steps">
+      <button type="button" class="btn btn-gold btn-block" id="adBtn">OPEN ADVERTISEMENT</button>
+      <p class="dl-note" id="adHint">
+        The advertisement opens in a new tab. Keep this page open — the timer runs here.
+      </p>
+    </div>
+
+    <!-- Countdown -->
+    <div class="countdown" id="countdownBox" hidden>
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-bg" cx="60" cy="60" r="54"></circle>
+          <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="54"></circle>
+        </svg>
+        <div class="count-num" id="countNum" aria-live="polite">15</div>
+      </div>
+      <div class="count-label">Preparing your link…</div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="dl-unlock">
+      <p class="unlock-title" id="unlockTitle">TELEGRAM LINK LOCKED</p>
+      <a id="tgBtn" class="btn btn-gold btn-block locked" role="button"
+         aria-disabled="true" tabindex="0">DOWNLOAD IN TELEGRAM</a>
+      <p class="hint" id="unlockHint">Open the advertisement and wait for the countdown to finish.</p>
+    </div>
+  </div>
+</div>
+
+
+<script>
+/* =========================================================================
+   EVUDO CINEMA — APPLICATION SCRIPT
+   -------------------------------------------------------------------------
+   Everything is organised in clearly labelled blocks:
+
+     [1] CONFIGURATION        → bot, ad link, timer
+     [2] MOVIE DATABASE       → the ONLY place you edit to add titles
+     [3] HELPERS
+     [4] PLACEHOLDER POSTERS
+     [5] CARD + SECTION RENDERING
+     [6] DETAILS MODAL
+     [7] HIMANTHARA EPISODE PICKER
+     [8] DOWNLOAD / MONETAG UNLOCK FLOW
+     [9] SEARCH + FILTER
+    [10] URL PARAMETERS
+    [11] INITIALISATION
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  /* =====================================================================
+     [1] CONFIGURATION  —  you normally never need to touch this block
+     ===================================================================== */
+  const CONFIG = {
+    botUsername:      'Evudosreachbot',
+    telegramBase:     'https://t.me/Evudosreachbot?start=',
+    monetagUrl:       'https://uplcm.com/4/12159406',
+    countdownSeconds: 15
+  };
+
+  /* Himanthara episode rules:
+       480p message id = episode + 2
+       HD   message id = episode + 31
+     Deep-link keys:
+       himanthara_ep1_480p / himanthara_ep1_hd                        */
+  const HIMANTHARA = {
+    episodes: 30,                                // ← change if you add more episodes
+    offsets:  { '480p': 2, 'HD': 31 }
+  };
+
+  /* Categories shown in the filter bar */
+  const CATEGORIES = [
+    'All',
+    'Movies',
+    'TV Series',
+    'Korean Dramas',
+    'Animation',
+    'Sinhala Dubbed',
+    'International Movies'
+  ];
+
+  /* =====================================================================
+     [2] MOVIE DATABASE
+     ---------------------------------------------------------------------
+     HOW TO ADD A NEW TITLE:
+       1. Copy one { ... } block below.
+       2. Paste it before the closing "];" of the MOVIES array.
+       3. Change id, title, category, tags, language, year, poster,
+          overview and telegramKey.
+       4. Save the file. That's it — cards, search and filters update
+          automatically.
+
+     FIELDS:
+       id          → unique id (also used in ?id= links)
+       title       → display name
+       category    → main category shown on the card
+       tags        → array used by the category filters
+       language    → e.g. "Sinhala Dubbed"  (leave "" if unknown)
+       year        → e.g. "2023"            (leave "" if unknown)
+       quality     → quality string shown in the badge
+       poster      → FULL image URL. Leave "" to use the auto poster.
+       overview    → short synopsis (leave "Synopsis coming soon.")
+       kind        → "single"  = one Telegram file
+                     "episodes" = opens the episode picker (Himanthara)
+       telegramKey → the deep-link key your bot expects
+       season / episode → optional, for drama entries
+     ===================================================================== */
+  const MOVIES = [
+    {
+      id:          'movie_51',
+      title:       'Diary of a Wimpy Kid',
+      category:    'Movies',
+      tags:        ['Movies', 'Animation', 'Sinhala Dubbed'],
+      language:    'Sinhala Dubbed',
+      year:        '',
+      quality:     '480p · HD',
+      poster:      '',                      // ← paste your poster URL here
+      overview:    'Synopsis coming soon.',
+      kind:        'single',
+      telegramKey: 'movie_51'
+    },
+    {
+      id:          'movie_52',
+      title:       'Rodrick Rules',
+      category:    'Movies',
+      tags:        ['Movies', 'Animation', 'Sinhala Dubbed'],
+      language:    'Sinhala Dubbed',
+      year:        '',
+      quality:     '480p · HD',
+      poster:      '',                      // ← paste your poster URL here
+      overview:    'Synopsis coming soon.',
+      kind:        'single',
+      telegramKey: 'movie_52'
+    },
+    {
+      id:          'empress_105',
+      title:       'The Remarried Empress',
+      category:    'Korean Dramas',
+      tags:        ['TV Series', 'Korean Dramas'],
+      language:    '',                      // ← e.g. 'Korean' when known
+      year:        '',
+      quality:     '480p · HD',
+      poster:      '',                      // ← paste your poster URL here
+      overview:    'Synopsis coming soon.',
+      kind:        'single',
+      season:      '01',
+      episode:     '01',
+      telegramKey: 'empress_105'
+    },
+    {
+      id:          'himanthara',
+      title:       'Himanthara',
+      category:    'TV Series',
+      tags:        ['TV Series'],
+      language:    '',                      // ← e.g. 'Sinhala' when known
+      year:        '',
+      quality:     '480p · HD',
+      poster:      '',                      // ← paste your poster URL here
+      overview:    'Synopsis coming soon.',
+      kind:        'episodes',              // opens the episode picker
+      telegramKey: null                     // generated dynamically
+    }
+  ];
+
+  /* =====================================================================
+     [3] HELPERS
+     ===================================================================== */
+  const $  = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function escapeXml(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[ch];
+    });
+  }
+  function pad2(n) { return String(n).padStart(2, '0'); }
+
+  /* Builds the Telegram deep link for any key */
+  function telegramLink(key) {
+    return CONFIG.telegramBase + encodeURIComponent(key);
+  }
+
+  /* =====================================================================
+     [4] PLACEHOLDER POSTERS
+     ---------------------------------------------------------------------
+     If a movie has no poster URL (or the URL fails to load), we generate a
+     premium gold-on-black SVG poster instead of showing a broken image.
+     ===================================================================== */
+  function wrapTitle(text, maxChars) {
+    const words = String(text).trim().split(/\s+/);
+    const lines = [];
+    let line = '';
+    words.forEach(function (word) {
+      const candidate = line ? line + ' ' + word : word;
+      if (candidate.length > maxChars && line) {
+        lines.push(line);
+        line = word;
+      } else {
+        line = candidate;
+      }
+    });
+    if (line) lines.push(line);
+    return lines.slice(0, 3);
+  }
+
+  function placeholderPoster(title) {
+    const lines = wrapTitle(title, 15);
+    const startY = 620 - (lines.length - 1) * 26;
+
+    const tspans = lines.map(function (line, i) {
+      return '<tspan x="300" dy="' + (i === 0 ? 0 : 50) + '">' + escapeXml(line) + '</tspan>';
+    }).join('');
+
+    const svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900">' +
+        '<defs>' +
+          '<linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0" stop-color="#181c25"/>' +
+            '<stop offset="0.55" stop-color="#0e1117"/>' +
+            '<stop offset="1" stop-color="#05060a"/>' +
+          '</linearGradient>' +
+          '<radialGradient id="glow" cx="0.5" cy="0.3" r="0.75">' +
+            '<stop offset="0" stop-color="#d9b77a" stop-opacity="0.30"/>' +
+            '<stop offset="1" stop-color="#d9b77a" stop-opacity="0"/>' +
+          '</radialGradient>' +
+        '</defs>' +
+        '<rect width="600" height="900" fill="url(#bgGrad)"/>' +
+        '<rect width="600" height="900" fill="url(#glow)"/>' +
+        '<rect x="26" y="26" width="548" height="848" rx="18" fill="none" ' +
+          'stroke="#d9b77a" stroke-opacity="0.28" stroke-width="2"/>' +
+        '<text x="300" y="300" text-anchor="middle" font-family="Outfit, Segoe UI, Arial, sans-serif" ' +
+          'font-size="74" font-weight="800" letter-spacing="12" fill="#f6e6c2">EVUDO</text>' +
+        '<text x="300" y="348" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" ' +
+          'font-size="19" letter-spacing="13" fill="#d9b77a" fill-opacity="0.85">CINEMA</text>' +
+        '<line x1="200" y1="396" x2="400" y2="396" stroke="#d9b77a" stroke-opacity="0.35" stroke-width="2"/>' +
+        '<text x="300" y="' + startY + '" text-anchor="middle" ' +
+          'font-family="Outfit, Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#e9ecf2">' +
+          tspans +
+        '</text>' +
+        '<text x="300" y="800" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" ' +
+          'font-size="15" letter-spacing="5" fill="#8b93a1">POSTER COMING SOON</text>' +
+      '</svg>';
+
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  /* =====================================================================
+     [5] CARD + SECTION RENDERING
+     ===================================================================== */
+  function metaChips(item) {
+    const chips = [];
+    if (item.year) chips.push(item.year);
+    if (item.language) chips.push(item.language);
+    if (item.category) chips.push(item.category);
+    return chips;
+  }
+
+  function buildCard(item) {
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.dataset.id = item.id;
+
+    /* --- poster (clickable button for accessibility) --- */
+    const posterBtn = document.createElement('button');
+    posterBtn.type = 'button';
+    posterBtn.className = 'card-poster';
+    posterBtn.setAttribute('aria-label', 'View details for ' + item.title);
+    posterBtn.addEventListener('click', function () { openDetails(item); });
+
+    const img = document.createElement('img');
+    img.alt = item.title + ' poster';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.src = item.poster ? item.poster : placeholderPoster(item.title);
+    img.addEventListener('error', function () {
+      img.onerror = null;
+      img.src = placeholderPoster(item.title);
+    });
+    posterBtn.appendChild(img);
+
+    /* quality badge */
+    if (item.quality) {
+      const badge = document.createElement('span');
+      badge.className = 'card-badge';
+      badge.textContent = item.quality;
+      posterBtn.appendChild(badge);
+    }
+
+    /* episode count badge for series */
+    if (item.kind === 'episodes') {
+      const epBadge = document.createElement('span');
+      epBadge.className = 'card-badge alt';
+      epBadge.textContent = HIMANTHARA.episodes + ' EP';
+      posterBtn.appendChild(epBadge);
+    }
+
+    card.appendChild(posterBtn);
+
+    /* --- body --- */
+    const body = document.createElement('div');
+    body.className = 'card-body';
+
+    const titleBtn = document.createElement('button');
+    titleBtn.type = 'button';
+    titleBtn.className = 'card-title';
+    titleBtn.textContent = item.title;
+    titleBtn.addEventListener('click', function () { openDetails(item); });
+    body.appendChild(titleBtn);
+
+    const meta = document.createElement('div');
+    meta.className = 'card-meta';
+    metaChips(item).forEach(function (value) {
+      const s = document.createElement('span');
+      s.textContent = value;
+      meta.appendChild(s);
+    });
+    body.appendChild(meta);
+
+    const cta = document.createElement('button');
+    cta.type = 'button';
+    cta.className = 'btn btn-gold btn-sm card-cta';
+    cta.textContent = 'Get Download Link';
+    cta.addEventListener('click', function () { requestDownload(item); });
+    body.appendChild(cta);
+
+    card.appendChild(body);
+    return card;
+  }
+
+  function renderGrid(container, items) {
+    if (!container) return;
+    container.innerHTML = '';
+    items.forEach(function (item) {
+      container.appendChild(buildCard(item));
+    });
+  }
+
+  function renderSections() {
+    const featuredGrid = $('#featuredGrid');
+    const seriesGrid   = $('#seriesGrid');
+
+    const movieItems  = MOVIES.filter(function (m) { return m.tags.indexOf('Movies') !== -1; });
+    const seriesItems = MOVIES.filter(function (m) { return m.tags.indexOf('TV Series') !== -1; });
+
+    renderGrid(featuredGrid, movieItems.length ? movieItems : MOVIES);
+    renderGrid(seriesGrid, seriesItems.length ? seriesItems : MOVIES);
+
+    const statEl = $('#statTitles');
+    if (statEl) statEl.textContent = String(MOVIES.length);
+  }
+
+  /* =====================================================================
+     [6] DETAILS MODAL
+     ===================================================================== */
+  const detailsModal = $('#detailsModal');
+  const detailsBody  = $('#detailsBody');
+
+  function openDetails(item) {
+    const posterSrc = item.poster ? item.poster : placeholderPoster(item.title);
+
+    let extra = '';
+    if (item.season)  extra += '<div><dt>Season</dt><dd>'  + escapeHtml(item.season)  + '</dd></div>';
+    if (item.episode) extra += '<div><dt>Episode</dt><dd>' + escapeHtml(item.episode) + '</dd></div>';
+    if (item.kind === 'episodes') {
+      extra += '<div><dt>Episodes</dt><dd>' + HIMANTHARA.episodes + ' available</dd></div>';
+    }
+
+    detailsBody.innerHTML =
+      '<span class="modal-kicker">' + escapeHtml(item.category) + '</span>' +
+      '<h2 class="modal-title" id="detailsTitle">' + escapeHtml(item.title) + '</h2>' +
+      '<div class="details-grid">' +
+        '<div class="details-poster">' +
+          '<img src="' + posterSrc + '" alt="' + escapeHtml(item.title) + ' poster" />' +
+        '</div>' +
+        '<div class="details-info">' +
+          '<p class="details-overview">' + escapeHtml(item.overview || 'Synopsis coming soon.') + '</p>' +
+          '<dl class="meta-list">' +
+            '<div><dt>Category</dt><dd>' + escapeHtml(item.category) + '</dd></div>' +
+            '<div><dt>Language</dt><dd>' + escapeHtml(item.language || 'Not specified') + '</dd></div>' +
+            '<div><dt>Release Year</dt><dd>' + escapeHtml(item.year || 'Not specified') + '</dd></div>' +
+            '<div><dt>Quality</dt><dd>' + escapeHtml(item.quality || '—') + '</dd></div>' +
+            extra +
+          '</dl>' +
+          '<button type="button" class="btn btn-gold btn-block" id="detailsCta">GET DOWNLOAD LINK</button>' +
+        '</div>' +
+      '</div>';
+
+    /* The details poster falls back to the placeholder if the URL breaks */
+    const detailImg = detailsBody.querySelector('.details-poster img');
+    if (detailImg) {
+      detailImg.addEventListener('error', function () {
+        detailImg.onerror = null;
+        detailImg.src = placeholderPoster(item.title);
+      });
+    }
+
+    const cta = $('#detailsCta', detailsBody);
+    if (cta) {
+      cta.addEventListener('click', function () {
+        closeModal(detailsModal);
+        requestDownload(item);
+      });
+    }
+
+    openModal(detailsModal);
+  }
+
+  /* Central "get download link" router */
+  function requestDownload(item) {
+    if (item.kind === 'episodes') {
+      openEpisodePicker(1, '480p');
+    } else {
+      openDownloadModal(item.telegramKey, item.title);
+    }
+  }
+
+  /* =====================================================================
+     [7] HIMANTHARA EPISODE PICKER
+     ===================================================================== */
+  const episodeModal  = $('#episodeModal');
+  const episodeSelect = $('#episodeSelect');
+  const qualityRow    = $('#qualityRow');
+  const episodeContinue = $('#episodeContinue');
+
+  let selectedQuality = '480p';
+
+  /* Build the deep-link key for Himanthara */
+  function himantharaKey(episode, quality) {
+    const q = (quality === 'HD') ? 'hd' : '480p';
+    return 'himanthara_ep' + episode + '_' + q;
+  }
+
+  /* Message ID inside your Telegram storage channel (for your own reference) */
+  function himantharaMessageId(episode, quality) {
+    const offset = (quality === 'HD') ? HIMANTHARA.offsets.HD : HIMANTHARA.offsets['480p'];
+    return episode + offset;
+  }
+
+  function setQuality(quality) {
+    selectedQuality = (quality === 'HD') ? 'HD' : '480p';
+    $$('.quality-btn', qualityRow).forEach(function (btn) {
+      const active = btn.dataset.quality === selectedQuality;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function openEpisodePicker(episode, quality) {
+    /* fill the dropdown once, then just set the value */
+    if (episodeSelect.options.length !== HIMANTHARA.episodes) {
+      episodeSelect.innerHTML = '';
+      for (let i = 1; i <= HIMANTHARA.episodes; i++) {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = 'Episode ' + pad2(i);
+        episodeSelect.appendChild(opt);
+      }
+    }
+
+    const safeEpisode = Math.min(Math.max(parseInt(episode, 10) || 1, 1), HIMANTHARA.episodes);
+    episodeSelect.value = String(safeEpisode);
+    setQuality(quality || '480p');
+
+    openModal(episodeModal);
+  }
+
+  if (qualityRow) {
+    qualityRow.addEventListener('click', function (event) {
+      const btn = event.target.closest('.quality-btn');
+      if (!btn) return;
+      setQuality(btn.dataset.quality);
+    });
+  }
+
+  if (episodeContinue) {
+    episodeContinue.addEventListener('click', function () {
+      const episode = parseInt(episodeSelect.value, 10) || 1;
+      const key  = himantharaKey(episode, selectedQuality);
+      const nice = 'Himanthara · Episode ' + pad2(episode) + ' · ' + selectedQuality;
+
+      closeModal(episodeModal);
+      openDownloadModal(key, nice);
+    });
+  }
+
+  /* =====================================================================
+     [8] DOWNLOAD / MONETAG UNLOCK FLOW
+     ---------------------------------------------------------------------
+     Rules implemented here:
+       • The countdown does NOT start when the modal opens.
+       • The countdown starts ONLY after "OPEN ADVERTISEMENT" is clicked.
+       • The Telegram button is locked until the countdown finishes.
+       • Only ONE interval can ever be running.
+       • Closing the modal clears everything and resets the state.
+       • The selected movie key is preserved for the whole process.
+       • The advertisement link is opened exactly once per request.
+     ===================================================================== */
+  const downloadModal = $('#downloadModal');
+  const dlTitle       = $('#dlTitle');
+  const dlSub         = $('#dlSub');
+  const adBtn         = $('#adBtn');
+  const adHint        = $('#adHint');
+  const countdownBox  = $('#countdownBox');
+  const countNum      = $('#countNum');
+  const ringFg        = $('#ringFg');
+  const unlockTitle   = $('#unlockTitle');
+  const unlockHint    = $('#unlockHint');
+  const tgBtn         = $('#tgBtn');
+
+  const RING_CIRCUMFERENCE = 2 * Math.PI * 54;   // r = 54 in the SVG
+  if (ringFg) {
+    ringFg.style.strokeDasharray  = RING_CIRCUMFERENCE;
+    ringFg.style.strokeDashoffset = 0;
+  }
+
+  /* Runtime state for the unlock flow */
+  const dl = {
+    key:        null,   // telegram deep-link key of the current request
+    title:      '',     // nice label for the UI
+    deadline:   0,      // timestamp when the countdown ends
+    intervalId: null,   // only one interval allowed
+    adOpened:   false,
+    unlocked:   false
+  };
+
+  function lockTelegram() {
+    tgBtn.classList.add('locked');
+    tgBtn.classList.remove('is-ready');
+    tgBtn.setAttribute('aria-disabled', 'true');
+    tgBtn.removeAttribute('href');
+    tgBtn.textContent = 'DOWNLOAD IN TELEGRAM';
+    unlockTitle.classList.remove('is-ready');
+    unlockTitle.textContent = 'TELEGRAM LINK LOCKED';
+  }
+
+  function unlockTelegram() {
+    tgBtn.classList.remove('locked');
+    tgBtn.classList.add('is-ready');
+    tgBtn.setAttribute('aria-disabled', 'false');
+    tgBtn.setAttribute('href', telegramLink(dl.key));
+    tgBtn.setAttribute('target', '_blank');
+    tgBtn.setAttribute('rel', 'noopener noreferrer');
+    tgBtn.textContent = 'DOWNLOAD IN TELEGRAM';
+    unlockTitle.classList.add('is-ready');
+    unlockTitle.textContent = 'YOUR TELEGRAM LINK IS READY';
+    unlockHint.textContent = 'Tap the gold button above to open @' + CONFIG.botUsername + '.';
+  }
+
+  function paintCountdown(remaining) {
+    const total = CONFIG.countdownSeconds;
+    countNum.textContent = String(remaining);
+
+    const progress = Math.max(0, Math.min(1, remaining / total));
+    ringFg.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - progress));
+
+    if (!dl.unlocked) {
+      tgBtn.textContent = 'LOCKED · ' + remaining + 's';
+    }
+  }
+
+  function stopCountdown() {
+    if (dl.intervalId !== null) {
+      clearInterval(dl.intervalId);
+      dl.intervalId = null;
+    }
+  }
+
+  function finishCountdown() {
+    stopCountdown();
+    dl.unlocked = true;
+    countdownBox.hidden = true;
+    unlockTelegram();
+  }
+
+  function startCountdown() {
+    stopCountdown();                    // guarantee a single interval
+
+    dl.unlocked = false;
+    dl.deadline = Date.now() + CONFIG.countdownSeconds * 1000;
+
+    countdownBox.hidden = false;
+    paintCountdown(CONFIG.countdownSeconds);
+
+    dl.intervalId = setInterval(function () {
+      /* Timestamp-based, so background-tab throttling cannot break it */
+      const remaining = Math.max(0, Math.ceil((dl.deadline - Date.now()) / 1000));
+
+      if (remaining <= 0) {
+        paintCountdown(0);
+        finishCountdown();
+        return;
+      }
+      paintCountdown(remaining);
+    }, 200);
+  }
+
+  /* Fully resets the unlock flow — called on open and on close */
+  function resetDownloadFlow() {
+    stopCountdown();
+
+    dl.key      = null;
+    dl.title    = '';
+    dl.deadline = 0;
+    dl.adOpened = false;
+    dl.unlocked = false;
+
+    adBtn.disabled = false;
+    adBtn.classList.remove('is-dim');
+    adBtn.textContent = 'OPEN ADVERTISEMENT';
+
+    countdownBox.hidden = true;
+    countNum.textContent = String(CONFIG.countdownSeconds);
+    if (ringFg) ringFg.style.strokeDashoffset = '0';
+
+    lockTelegram();
+    unlockHint.textContent = 'Open the advertisement and wait for the countdown to finish.';
+    adHint.textContent = 'The advertisement opens in a new tab. Keep this page open — the timer runs here.';
+  }
+
+  function openDownloadModal(key, title) {
+    if (!key) return;
+
+    resetDownloadFlow();               // start from a clean slate
+
+    dl.key   = key;                    // ← key preserved for the whole flow
+    dl.title = title || 'Your selection';
+
+    dlTitle.textContent = dl.title;
+    dlSub.textContent = 'Open the advertisement, wait for the countdown, then continue to Telegram.';
+
+    openModal(downloadModal);
+  }
+
+  /* --- "OPEN ADVERTISEMENT" click --- */
+  adBtn.addEventListener('click', function () {
+    if (dl.adOpened || !dl.key) return;   // never repeat the ad redirect
+
+    dl.adOpened = true;
+    adBtn.disabled = true;
+    adBtn.textContent = 'ADVERTISEMENT OPENED';
+    adHint.textContent = 'Keep this tab open while the timer runs. Do not close this window.';
+
+    /* Open the Monetag direct link in a new tab (user-initiated click). */
+    const adWindow = window.open(CONFIG.monetagUrl, '_blank', 'noopener,noreferrer');
+    if (!adWindow) {
+      adHint.innerHTML =
+        'Your browser blocked the new tab. ' +
+        '<a href="' + CONFIG.monetagUrl + '" target="_blank" rel="noopener noreferrer" ' +
+        'style="color:#d9b77a;text-decoration:underline">Open the advertisement manually</a>.';
+    }
+
+    /* Countdown starts HERE — not when the modal opened. */
+    startCountdown();
+  });
+
+  /* --- Telegram button guard (blocks clicks while locked) --- */
+  tgBtn.addEventListener('click', function (event) {
+    if (tgBtn.getAttribute('aria-disabled') === 'true') {
+      event.preventDefault();
+      return;
+    }
+    /* Unlocked: let the browser open the deep link normally. */
+  });
+  tgBtn.addEventListener('keydown', function (event) {
+    if ((event.key === 'Enter' || event.key === ' ') &&
+        tgBtn.getAttribute('aria-disabled') === 'true') {
+      event.preventDefault();
+    }
+  });
+
+  /* =====================================================================
+     MODAL CORE (open / close / esc / scroll lock)
+     ===================================================================== */
+  const allModals = $$('.modal');
+  let lastFocusedElement = null;
+
+  function updateScrollLock() {
+    const anyOpen = allModals.some(function (m) { return m.classList.contains('is-open'); });
+    document.body.classList.toggle('no-scroll', anyOpen);
+  }
+
+  function openModal(modal) {
+    if (!modal) return;
+    lastFocusedElement = document.activeElement;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    updateScrollLock();
+
+    const focusTarget = modal.querySelector('.modal-close');
+    if (focusTarget) {
+      window.setTimeout(function () { focusTarget.focus({ preventScroll: true }); }, 60);
+    }
+  }
+
+  function closeModal(modal) {
+    if (!modal) return;
+
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+
+    /* Cancelling the download modal must cancel the timer too */
+    if (modal.id === 'downloadModal') {
+      resetDownloadFlow();
+    }
+
+    updateScrollLock();
+
+    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+      lastFocusedElement.focus({ preventScroll: true });
+      lastFocusedElement = null;
+    }
+  }
+
+  allModals.forEach(function (modal) {
+    $$('[data-close]', modal).forEach(function (el) {
+      el.addEventListener('click', function () { closeModal(modal); });
+    });
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    const open = allModals.filter(function (m) { return m.classList.contains('is-open'); });
+    if (open.length) closeModal(open[open.length - 1]);
+  });
+
+  /* =====================================================================
+     [9] SEARCH + FILTER
+     ===================================================================== */
+  const searchInput = $('#searchInput');
+  const filterChips = $('#filterChips');
+  const libraryGrid = $('#libraryGrid');
+
+  const state = { query: '', filter: 'All' };
+
+  function renderFilterChips() {
+    filterChips.innerHTML = '';
+    CATEGORIES.forEach(function (category) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip' + (state.filter === category ? ' is-active' : '');
+      btn.textContent = category;
+      btn.setAttribute('aria-pressed', state.filter === category ? 'true' : 'false');
+      btn.addEventListener('click', function () {
+        state.filter = category;
+        renderFilterChips();
+        renderLibrary();
+      });
+      filterChips.appendChild(btn);
+    });
+  }
+
+  function matchesQuery(item, query) {
+    if (!query) return true;
+    const haystack = [
+      item.title,
+      item.category,
+      item.language,
+      item.year,
+      (item.tags || []).join(' ')
+    ].join(' ').toLowerCase();
+    return haystack.indexOf(query) !== -1;
+  }
+
+  function matchesFilter(item, filter) {
+    if (filter === 'All') return true;
+    return (item.tags || []).indexOf(filter) !== -1 || item.category === filter;
+  }
+
+  function renderLibrary() {
+    const query = state.query.trim().toLowerCase();
+
+    const results = MOVIES.filter(function (item) {
+      return matchesFilter(item, state.filter) && matchesQuery(item, query);
+    });
+
+    libraryGrid.innerHTML = '';
+
+    if (!results.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty';
+      empty.innerHTML =
+        '<h3>No titles found</h3>' +
+        '<p>We could not find anything matching your search. ' +
+        'Try a different movie name, category or language.</p>';
+      libraryGrid.appendChild(empty);
+      return;
+    }
+
+    results.forEach(function (item) {
+      libraryGrid.appendChild(buildCard(item));
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      state.query = searchInput.value;
+      renderLibrary();
+    });
+  }
+
+  /* =====================================================================
+     [10] URL PARAMETERS
+     ---------------------------------------------------------------------
+     Supported:
+       ?id=movie_51
+       ?id=movie_52
+       ?id=empress_105
+       ?id=himanthara
+       ?id=himanthara_ep1_480p
+       ?id=himanthara_ep1_hd
+     ===================================================================== */
+  function resolveId(rawId) {
+    const id = String(rawId || '').trim();
+    if (!id) return null;
+    const lower = id.toLowerCase();
+
+    /* Himanthara deep-link key pattern */
+    const match = lower.match(/^himanthara_ep(\d+)_(480p|hd)$/);
+    if (match) {
+      const episode = parseInt(match[1], 10);
+      if (episode >= 1 && episode <= HIMANTHARA.episodes) {
+        return {
+          type: 'himanthara',
+          episode: episode,
+          quality: match[2] === 'hd' ? 'HD' : '480p'
+        };
+      }
+      return null;
+    }
+
+    /* Bare series id */
+    if (lower === 'himanthara') {
+      return { type: 'himanthara', episode: 1, quality: '480p' };
+    }
+
+    /* Regular database lookup */
+    const item = MOVIES.find(function (m) {
+      return m.id === id || m.telegramKey === id;
+    });
+    if (item) return { type: 'single', item: item };
+
+    return null;
+  }
+
+  function handleUrlParameters() {
+    let params;
+    try {
+      params = new URLSearchParams(window.location.search);
+    } catch (err) {
+      return;
+    }
+
+    const id = params.get('id');
+    if (!id) return;
+
+    const result = resolveId(id);
+
+    if (!result) {
+      /* Invalid id → silently ignore, but make it visible in the console */
+      console.warn('[EVUDO] Unknown ?id= parameter: ' + id);
+      return;
+    }
+
+    if (result.type === 'himanthara') {
+      openEpisodePicker(result.episode, result.quality);
+    } else {
+      openDetails(result.item);
+    }
+  }
+
+  /* =====================================================================
+     [11] INITIALISATION
+     ===================================================================== */
+  function hidePreloader() {
+    const preloader = $('#preloader');
+    if (preloader && !preloader.classList.contains('is-hidden')) {
+      preloader.classList.add('is-hidden');
+    }
+  }
+
+  function initNav() {
+    const nav = $('#siteNav');
+    const navToggle = $('#navToggle');
+    const navLinks = $('#navLinks');
+
+    /* Sticky-bar background on scroll */
+    function onScroll() {
+      nav.classList.toggle('scrolled', window.scrollY > 24);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    /* Mobile menu */
+    function closeMenu() {
+      navLinks.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    navToggle.addEventListener('click', function () {
+      const isOpen = navLinks.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    $$('.nav-link, .nav-tg', navLinks).forEach(function (link) {
+      link.addEventListener('click', closeMenu);
+    });
+
+    /* Navigation shortcuts */
+    const animationLink = $('[data-filter-link]', navLinks);
+    if (animationLink) {
+      animationLink.addEventListener('click', function () {
+        state.filter = animationLink.dataset.filterLink;
+        renderFilterChips();
+        renderLibrary();
+      });
+    }
+
+    const searchLink = $('[data-focus-search]', navLinks);
+    if (searchLink) {
+      searchLink.addEventListener('click', function () {
+        window.setTimeout(function () {
+          if (searchInput) searchInput.focus({ preventScroll: true });
+        }, 500);
+      });
+    }
+
+    /* Close the menu when resizing to desktop */
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 900) closeMenu();
+    });
+  }
+
+  function initReveal() {
+    const items = $$('.reveal');
+    if (!items.length) return;
+
+    if (!('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      items.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    items.forEach(function (el) { observer.observe(el); });
+  }
+
+  function init() {
+    /* Footer year */
+    const yearEl = $('#year');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    /* Render content */
+    renderSections();
+    renderFilterChips();
+    renderLibrary();
+    initNav();
+    initReveal();
+
+    /* Handle ?id= deep links AFTER the DOM is fully ready */
+    handleUrlParameters();
+  }
+
+  /* Boot */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  window.addEventListener('load', function () {
+    window.setTimeout(hidePreloader, 350);
+  });
+  /* Safety net in case "load" never fires (slow networks) */
+  window.setTimeout(hidePreloader, 2600);
+
+})();
+</script>
+</body>
+</html>
