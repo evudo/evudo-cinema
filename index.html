@@ -41,8 +41,8 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 .logo{font-family:var(--fd);font-weight:800;font-size:1.45rem;color:var(--red);letter-spacing:.5px}.logo span{color:#fff;margin-left:6px}
 .links{display:flex;align-items:center;gap:22px;margin-left:auto;font-size:.9rem}
 .links a:not(.btn){color:var(--mu);transition:color .2s}.links a:not(.btn):hover{color:#fff}
-.live{display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;font-size:.82rem;font-weight:600;background:rgba(255,255,255,.07);border:1px solid var(--bd)}
-.dot{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 10px #2ecc71;animation:bl 1.6s infinite}
+.live{display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;font-size:.82rem;font-weight:600;background:rgba(255,255,255,.07);border:1px solid var(--bd);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 10px #2ecc71;animation:bl 1.6s infinite;flex:0 0 auto}
 @keyframes bl{50%{opacity:.3}}
 .tg{display:none;flex-direction:column;gap:5px;width:28px;margin-left:auto}
 .tg span{height:2px;background:#fff;border-radius:2px}
@@ -59,7 +59,7 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 .pill{padding:5px 12px;border-radius:99px;font-size:.78rem;font-weight:600;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
 .pill.r{background:var(--red);border-color:var(--red)}
 .hero h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.02;margin-bottom:16px;text-shadow:0 6px 30px rgba(0,0,0,.6)}
-.hero p{color:#d8d5df;font-size:1.05rem;max-width:540px;margin:0 0 28px;line-height: 1.6;}
+.hero p{color:#d8d5df;font-size:1.05rem;max-width:540px;margin:0 0 28px;line-height:1.6}
 .hact{display:flex;gap:14px;flex-wrap:wrap}
 .hposter{justify-self:center;width:min(280px,80%);aspect-ratio:2/3;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -15px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.12);background:var(--s1);transition:transform .3s}
 .hposter:hover{transform:scale(1.02)}
@@ -90,6 +90,14 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 .card h3{font-size:1rem;margin:12px 0 4px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card p{margin:0;display:flex;gap:12px;font-size:.78rem;color:var(--mu)}
 @media (hover:none){.ov{opacity:1;transform:none;padding-top:30px}}
+
+/* 🔥 PINNED card styling */
+.card.pin .poster{box-shadow:0 0 0 2px rgba(229,9,20,.55),0 8px 22px rgba(0,0,0,.6)}
+.card.pin .poster::after{content:'📌 PINNED';position:absolute;top:10px;right:10px;z-index:2;background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;font-size:.6rem;font-weight:800;letter-spacing:.6px;padding:3px 8px;border-radius:99px;box-shadow:0 4px 14px rgba(229,9,20,.65)}
+
+/* 📌 dedicated pinned section */
+#pinned{padding-top:20px;padding-bottom:10px}
+#pinned .title{font-size:1.35rem}
 
 /* library */
 .bar{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
@@ -130,12 +138,17 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 .ut{text-align:center;font-size:.85rem;font-weight:600;color:var(--mu);margin:0 0 10px}.ut.ok{color:#2ecc71}
 .hint{text-align:center;font-size:.76rem;color:var(--mu);margin-top:10px}
 
+/* live watch pill (inside detail modal) */
+.wpill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);padding:4px 11px;border-radius:99px;font-size:.72rem;font-weight:700;border:1px solid var(--bd);vertical-align:middle;margin-left:10px;font-family:var(--fb);letter-spacing:0}
+.wpill .dot{width:6px;height:6px}
+
 @media (max-width:820px){
  .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;padding:20px 4%;background:rgba(7,6,10,.96);border-bottom:1px solid var(--bd)}
  .links.open{display:flex}.tg{display:flex}.live{margin-left:auto;padding:4px 10px;font-size:.74rem}
  .hgrid{grid-template-columns:1fr}.hposter{display:none}.hero{min-height:80vh}
  .dg{grid-template-columns:1fr}.dg img{max-width:170px;margin:0 auto}
  .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+ .wpill{margin-left:0;margin-top:8px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -146,12 +159,11 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
  <div class="wrap nav-in">
   <a href="#" class="logo">EVUDO<span>CINEMA</span></a>
   <div class="live" id="live">
-    <!-- Fallback UI before Firebase loads -->
-    <span class="dot"></span><b>Connecting...</b>
+    <span class="dot"></span><b>Connecting…</b>
   </div>
   <button class="tg" id="tg" aria-label="Menu"><span></span><span></span><span></span></button>
   <nav class="links" id="links">
-   <a href="#movies">Movies</a><a href="#series">TV Series</a><a href="#library">Library</a>
+   <a href="#pinned">Top pick</a><a href="#movies">Movies</a><a href="#series">TV Series</a><a href="#library">Library</a>
    <a href="https://t.me/evudocinema" target="_blank" rel="noopener" class="btn red sm">Join Telegram</a>
   </nav>
  </div>
@@ -175,6 +187,12 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 </section>
 
 <main>
+ <!-- 📌 PINNED SECTION — always at top -->
+ <section class="sec" id="pinned"><div class="wrap">
+   <div class="head"><h2 class="title">📌 Pinned drama</h2></div>
+   <div class="row" id="rowPinned"></div>
+ </div></section>
+
  <section class="sec" id="movies"><div class="wrap"><div class="head"><h2 class="title">Featured movies</h2></div><div class="row" id="rowMovies"></div></div></section>
  <section class="sec" id="series"><div class="wrap"><div class="head"><h2 class="title">TV series and dramas</h2></div><div class="row" id="rowSeries"></div></div></section>
  <section class="sec" id="library"><div class="wrap">
@@ -225,6 +243,7 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 /* =========================================================================
    1. FIREBASE CONFIGURATION
    👇 මෙතන ඔයාගේ Firebase කෝඩ් එක Paste කරන්න 👇
+   Config එක දාලා නැත්නම් → auto-changing LIVE COUNT (demo mode) වැඩ කරනවා
    ========================================================================= */
 const firebaseConfig = {
   apiKey: "YOUR_API_KEY",
@@ -245,6 +264,9 @@ const HIM = { eps: 30 };
 const CATS = ['All','Movies','TV Series','Korean Dramas','Animation','Sinhala Dubbed'];
 const HERO_IDS = ['himanthara','empress_105','movie_51'];
 
+/* 🔥 PINNED DRAMA ID — හැමදාම උඩින්ම */
+const PIN_ID = 'himanthara';
+
 const MOVIES = [
  {id:'movie_51',title:'Diary of a Wimpy Kid 01',category:'Movies',tags:['Movies','Sinhala Dubbed','Animation'],language:'Sinhala Dubbed',year:'2010',quality:'HD',poster:'https://upload.wikimedia.org/wikipedia/en/7/7d/Diary_of_a_Wimpy_Kid_film_poster.jpg',overview:'Greg Heffley enters middle school, where he must navigate the challenges of fitting in while dealing with his older brother Rodrick.',kind:'single',key:'movie_51'},
  {id:'movie_52',title:'Diary of a Wimpy Kid 02',category:'Movies',tags:['Movies','Sinhala Dubbed','Animation'],language:'Sinhala Dubbed',year:'2011',quality:'HD',poster:'https://upload.wikimedia.org/wikipedia/en/0/03/Diary_of_a_Wimpy_Kid_Rodrick_Rules.jpg',overview:'Greg continues his middle school journey, facing new challenges and dealing with his mischievous older brother Rodrick.',kind:'single',key:'movie_52'},
@@ -260,73 +282,222 @@ const byId = id => MOVIES.find(m => m.id === id);
 const pad = n => String(n).padStart(2, '0');
 const PH = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><rect width="400" height="600" fill="#121016"/><text x="200" y="300" fill="#E50914" font-size="40" font-family="Arial" font-weight="bold" text-anchor="middle">EVUDO</text><text x="200" y="340" fill="#666" font-size="20" font-family="Arial" text-anchor="middle">CINEMA</text></svg>');
 
-/* image loading */
+/* ---------- image loading ---------- */
 document.addEventListener('load', e => { if (e.target.tagName === 'IMG') e.target.parentElement.classList.add('ok'); }, true);
 document.addEventListener('error', e => { const i = e.target; if (i.tagName === 'IMG' && !i.dataset.f) { i.dataset.f = 1; i.src = PH; } }, true);
 
 /* =========================================================================
+   🎨 GLOBAL COUNT PAINTER  (Firebase & Demo දෙකටම පොදු)
+   ========================================================================= */
+function paintGlobalCount(display) {
+  const el = $('#live');
+  if (!el) return;
+  el.innerHTML = `<span class="dot"></span><b id="live-num" style="transition:color .3s,transform .3s">${display}</b>&nbsp;Watching`;
+  const numEl = $('#live-num');
+  if (numEl) {
+    numEl.style.transform = 'scale(1.25)';
+    numEl.style.color = 'var(--red)';
+    setTimeout(() => { numEl.style.transform = 'scale(1)'; numEl.style.color = '#fff'; }, 300);
+  }
+}
+
+/* =========================================================================
+   🟢 DEMO LIVE COUNT — Firebase config නැති වුනාම auto-changing count
+   ========================================================================= */
+let demoGlobalT = null;
+let demoRoomT   = null;
+
+function hashNum(str, min, max) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0;
+  return min + (h % (max - min + 1));
+}
+
+function startDemoGlobal() {
+  if (demoGlobalT) return;
+  let n = 20 + Math.floor(Math.random() * 22);
+  paintGlobalCount(n);
+
+  const tick = () => {
+    const delta = Math.floor(Math.random() * 6) - 2;
+    n += (delta === 0 ? 1 : delta);
+    if (n < 7)   n = 7 + Math.floor(Math.random() * 4);
+    if (n > 150) n = 150 - Math.floor(Math.random() * 6);
+    paintGlobalCount(n);
+    demoGlobalT = setTimeout(tick, 3000 + Math.random() * 4000);
+  };
+  demoGlobalT = setTimeout(tick, 3000 + Math.random() * 2500);
+}
+
+function startDemoRoom(id) {
+  stopDemoRoom();
+  let n = hashNum(id || 'x', 3, 16);
+  const set = () => {
+    const el = document.getElementById('modal-watch-num');
+    if (el) el.textContent = n;
+  };
+  set();
+
+  const tick = () => {
+    n += Math.floor(Math.random() * 5) - 2;
+    if (n < 1)  n = 1 + Math.floor(Math.random() * 3);
+    if (n > 48) n = 48 - Math.floor(Math.random() * 4);
+    set();
+    demoRoomT = setTimeout(tick, 2500 + Math.random() * 3000);
+  };
+  demoRoomT = setTimeout(tick, 2500 + Math.random() * 2500);
+}
+
+function stopDemoRoom() {
+  if (demoRoomT) { clearTimeout(demoRoomT); demoRoomT = null; }
+}
+
+/* =========================================================================
    2. REAL-TIME FIREBASE PRESENCE SYSTEM
    ========================================================================= */
-let db, globalUserRef, currentMovieRef = null;
+let db = null;
+let sessionId = null;
+let globalUserRef  = null;
+let movieUserRef   = null;
+let movieRoomRef   = null;
+let movieRoomCb    = null;
+let currentMovieId = null;
+
+function makeSessionId() {
+  return 's_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 9);
+}
+function countTrue(obj) {
+  return Object.values(obj || {}).filter(v => v === true).length;
+}
 
 async function initFirebase() {
-  if (firebaseConfig.apiKey === "YOUR_API_KEY") {
-    $('#live').innerHTML = `<span class="dot" style="background:#e50914"></span><b>Setup Required</b>`;
+  if (!firebaseConfig.apiKey || firebaseConfig.apiKey === 'YOUR_API_KEY') {
+    startDemoGlobal();
     return;
   }
 
-  // Load Firebase dynamically
   if (typeof firebase === 'undefined') {
-    const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    const load = src => new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = src; s.onload = res; s.onerror = rej;
+      document.head.appendChild(s);
+    });
     try {
       await load('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
       await load('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js');
-    } catch (e) { return; }
+    } catch (e) {
+      startDemoGlobal();
+      return;
+    }
   }
 
   if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
   db = firebase.database();
+  sessionId = makeSessionId();
 
-  // Unique ID for this specific tab session
-  const sessionId = 'user_' + Math.random().toString(36).substr(2, 9);
-  const globalPresenceRef = db.ref('global_watching');
-  globalUserRef = globalPresenceRef.child(sessionId);
+  const globalRef = db.ref('global_watching');
+  globalUserRef = globalRef.child(sessionId);
 
-  // Setup global connection monitor
-  db.ref('.info/connected').on('value', (snap) => {
-    if (snap.val() === true) {
-      // When connected, add this user to the database. onDisconnect() ensures cleanup.
-      globalUserRef.onDisconnect().remove();
-      globalUserRef.set(true);
+  db.ref('.info/connected').on('value', snap => {
+    if (snap.val() !== true) return;
+    globalUserRef.onDisconnect().remove();
+    globalUserRef.set(true);
+
+    if (currentMovieId) {
+      const id = currentMovieId;
+      leaveMovieRoom();
+      joinMovieRoom(id);
     }
   });
 
-  // Listen to total global users
-  globalPresenceRef.on('value', (snap) => {
-    const count = snap.numChildren();
-    const display = count === 0 ? 1 : count;
-    
-    $('#live').innerHTML = `<span class="dot"></span><b id="live-num" style="transition:color 0.3s, transform 0.3s;">${display}</b>&nbsp;Watching`;
-    
-    // Animate the number change
-    const numEl = $('#live-num');
-    if(numEl) {
-      numEl.style.transform = 'scale(1.2)';
-      numEl.style.color = 'var(--red)';
-      setTimeout(() => { numEl.style.transform = 'scale(1)'; numEl.style.color = '#fff'; }, 300);
-    }
+  globalRef.on('value', snap => {
+    const count = countTrue(snap.val());
+    paintGlobalCount(count === 0 ? 1 : count);
   });
 }
 
-/* ---------- cards ---------- */
-const card = m => `<article class="card" data-id="${m.id}">
+/* ---------- per-drama room join / leave ---------- */
+function joinMovieRoom(id) {
+  leaveMovieRoom();
+  currentMovieId = id;
+  if (!db || !sessionId) { startDemoRoom(id); return; }
+
+  movieUserRef = db.ref('watching/' + id + '/' + sessionId);
+  movieUserRef.onDisconnect().remove();
+  movieUserRef.set(true);
+
+  movieRoomRef = db.ref('watching/' + id);
+  movieRoomCb = snap => {
+    const c = countTrue(snap.val());
+    const el = document.getElementById('modal-watch-num');
+    if (el) el.textContent = c === 0 ? 1 : c;
+  };
+  movieRoomRef.on('value', movieRoomCb);
+}
+
+function leaveMovieRoom() {
+  stopDemoRoom();
+  if (movieUserRef) {
+    try { movieUserRef.onDisconnect().cancel(); } catch (e) {}
+    movieUserRef.remove();
+    movieUserRef = null;
+  }
+  if (movieRoomRef && movieRoomCb) {
+    movieRoomRef.off('value', movieRoomCb);
+    movieRoomRef = null;
+    movieRoomCb = null;
+  }
+  currentMovieId = null;
+}
+
+/* ---------- card builder ---------- */
+const card = m => `<article class="card ${m.id === PIN_ID ? 'pin' : ''}" data-id="${m.id}">
  <div class="poster sk" data-act="open"><img src="${m.poster}" alt="${m.title}" loading="lazy"><span class="badge">${m.quality}</span>
  <div class="ov"><button class="btn red sm block" data-act="dl">Download</button></div></div>
  <h3 data-act="open">${m.title}</h3><p><span>${m.year}</span><span>${m.language}</span></p></article>`;
 
+/* =========================================================================
+   📌 RENDERERS — Himanthara හැම තැනම උඩින්ම
+   ========================================================================= */
+
+/* 1) Dedicated pinned row (top of page) */
+function renderPinned() {
+  const pin = byId(PIN_ID);
+  $('#rowPinned').innerHTML = pin ? card(pin) : '';
+}
+
+/* 2) Featured rows — series row gets pinned first */
 function renderRows() {
-  $('#rowMovies').innerHTML = MOVIES.filter(m => m.tags.includes('Movies')).map(card).join('');
-  $('#rowSeries').innerHTML = MOVIES.filter(m => m.tags.includes('TV Series')).map(card).join('');
+  const pin = byId(PIN_ID);
+  const pinHTML = pin ? card(pin) : '';
+  const movies = MOVIES.filter(m => m.id !== PIN_ID && m.tags.includes('Movies'));
+  const series = MOVIES.filter(m => m.id !== PIN_ID && m.tags.includes('TV Series'));
+
+  $('#rowMovies').innerHTML = movies.map(card).join('');
+  $('#rowSeries').innerHTML = pinHTML + series.map(card).join('');
+}
+
+/* 3) Library grid — pinned movie ALWAYS first, regardless of filter/search */
+function renderLib() {
+  const pin = byId(PIN_ID);
+  const matches = MOVIES.filter(m =>
+    m.id !== PIN_ID &&
+    (filter === 'All' || m.tags.includes(filter)) &&
+    (m.title + m.category + m.language).toLowerCase().includes(q.toLowerCase())
+  );
+
+  let html = pin ? card(pin) : '';          // 🔥 always pinned first
+  html += matches.map(card).join('');
+  if (!matches.length) {
+    html += '<div class="empty"><h3>No other matches found</h3><p>Try a different keyword.</p></div>';
+  }
+  $('#grid').innerHTML = html;
+}
+
+/* library state */
+let filter = 'All', q = '';
+function renderChips() {
+  $('#chips').innerHTML = CATS.map(c => `<button class="chip ${c === filter ? 'on' : ''}" data-chip="${c}">${c}</button>`).join('');
 }
 
 /* ---------- hero ---------- */
@@ -342,64 +513,30 @@ function setHero(i) {
 }
 function autoHero() { clearInterval(ht); ht = setInterval(() => setHero((hi + 1) % HERO_IDS.length), 7000); }
 
-/* ---------- library ---------- */
-let filter = 'All', q = '';
-function renderLib() {
-  const res = MOVIES.filter(m => (filter === 'All' || m.tags.includes(filter)) &&
-    (m.title + m.category + m.language).toLowerCase().includes(q.toLowerCase()));
-  $('#grid').innerHTML = res.length ? res.map(card).join('') : '<div class="empty"><h3>No results</h3><p>Try a different keyword.</p></div>';
-}
-function renderChips() {
-  $('#chips').innerHTML = CATS.map(c => `<button class="chip ${c === filter ? 'on' : ''}" data-chip="${c}">${c}</button>`).join('');
-}
-
 /* ---------- modals ---------- */
 const openM = m => { m.classList.add('open'); document.body.classList.add('lock'); };
 const closeM = m => {
   m.classList.remove('open');
   if (!$('.modal.open')) document.body.classList.remove('lock');
   if (m.id === 'mDl') resetDl();
-  
-  // Remove from movie room when closing details
-  if (m.id === 'mDetails' && currentMovieRef) {
-    currentMovieRef.remove();
-    currentMovieRef = null;
-  }
+  if (m.id === 'mDetails') leaveMovieRoom();
 };
 
 function openDetails(m) {
   let ex = '';
   if (m.season) ex += `<div><b>Season</b> ${m.season}</div>`;
   if (m.episode) ex += `<div><b>Episode</b> ${m.episode}</div>`;
-  
-  // Create the live count element for THIS movie
-  const watchHTML = `<div id="modal-watch-count" style="display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.1); padding:4px 10px; border-radius:99px; font-size:0.75rem; font-weight:600; margin-left:10px; border:1px solid var(--bd);"><span class="dot" style="width:6px;height:6px;"></span> <span id="modal-watch-num">...</span> Watching</div>`;
+
+  const watchHTML = `<span class="wpill"><span class="dot"></span><span id="modal-watch-num">…</span> watching</span>`;
 
   $('#dBody').innerHTML = `<div class="dg"><img src="${m.poster}" alt="${m.title}"><div>
-   <h2 class="mt" style="display:flex; align-items:center; flex-wrap:wrap;">${m.title} ${watchHTML}</h2>
+   <h2 class="mt" style="display:flex;align-items:center;flex-wrap:wrap;gap:4px">${m.title} ${watchHTML}</h2>
    <div class="meta"><div><b>Category</b> ${m.category}</div><div><b>Language</b> ${m.language}</div><div><b>Year</b> ${m.year}</div><div><b>Quality</b> ${m.quality}</div>${ex}</div>
    <p style="color:var(--mu);margin:14px 0 0;font-size:.92rem;line-height:1.65">${m.overview}</p>
    <button class="btn red block" style="margin-top:24px" data-act="dl" data-id="${m.id}">Get download link</button></div></div>`;
-  
-  openM($('#mDetails'));
 
-  // Join this specific movie's watch room
-  if (globalUserRef && db) {
-    if (currentMovieRef) currentMovieRef.onDisconnect().cancel();
-    
-    const movieRoomRef = db.ref('watching/' + m.id);
-    currentMovieRef = movieRoomRef.child(globalUserRef.key);
-    currentMovieRef.onDisconnect().remove();
-    currentMovieRef.set(true);
-    
-    movieRoomRef.on('value', (snap) => {
-      const el = document.getElementById('modal-watch-num');
-      if (el) {
-        const c = snap.numChildren();
-        el.textContent = c === 0 ? 1 : c;
-      }
-    });
-  }
+  openM($('#mDetails'));
+  joinMovieRoom(m.id);
 }
 
 /* episodes */
@@ -449,19 +586,32 @@ $('#epGo').onclick = () => {
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
   const t = e.target;
+
   const close = t.closest('[data-close]'); if (close) return closeM(close.closest('.modal'));
   const hero = t.closest('[data-hero]'); if (hero) { setHero(+hero.dataset.hero); return autoHero(); }
   const chip = t.closest('[data-chip]'); if (chip) { filter = chip.dataset.chip; renderChips(); return renderLib(); }
   const qb = t.closest('.q'); if (qb) return setQ(qb.dataset.q);
+
   const act = t.closest('[data-act]'); if (!act) return;
-  const id = (act.closest('[data-id]') || act).dataset.id, m = byId(id); if (!m) return;
-  if (act.dataset.act === 'dl') { $('#mDetails').classList.remove('open'); request(m); }
-  else openDetails(m);
+  const host = act.closest('[data-id]');
+  const id = host ? host.dataset.id : act.dataset.id;
+  const m = byId(id); if (!m) return;
+
+  if (act.dataset.act === 'dl') {
+    closeM($('#mDetails'));
+    request(m);
+  } else {
+    openDetails(m);
+  }
 });
+
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') $$('.modal.open').forEach(closeM);
   if (e.key === '/' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); $('#search').focus(); }
 });
+
+window.addEventListener('pagehide', () => { leaveMovieRoom(); });
+
 $('#hdl').onclick = () => request(byId(HERO_IDS[hi]));
 $('#hinfo').onclick = () => openDetails(byId(HERO_IDS[hi]));
 $('#search').oninput = e => { q = e.target.value; renderLib(); };
@@ -469,8 +619,15 @@ $('#tg').onclick = () => $('#links').classList.toggle('open');
 $('#links').onclick = e => { if (e.target.tagName === 'A') $('#links').classList.remove('open'); };
 window.addEventListener('scroll', () => $('#nav').classList.toggle('sc', scrollY > 40), { passive: true });
 
+/* ---------- INIT ---------- */
 $('#yr').textContent = new Date().getFullYear();
-renderRows(); renderChips(); renderLib(); setHero(0); autoHero(); initFirebase();
+renderPinned();
+renderRows();
+renderChips();
+renderLib();
+setHero(0);
+autoHero();
+initFirebase();
 })();
 </script>
 </body>
