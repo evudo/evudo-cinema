@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--fb);line-he
 body.lock{overflow:hidden}
 
 /* =========================================
-   🎬 DYNAMIC BACKGROUND SLIDESHOW (20 Images)
+   🎬 DYNAMIC BACKGROUND SLIDESHOW (World Famous)
    ========================================= */
 .bg-slideshow {
   position: fixed; inset: 0; z-index: -10; overflow: hidden;
@@ -116,14 +116,6 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 .card p{margin:0;display:flex;gap:12px;font-size:.78rem;color:var(--mu)}
 @media (hover:none){.ov{opacity:1;transform:none;padding-top:30px}}
 
-/* 🔥 PINNED card styling */
-.card.pin .poster{box-shadow:0 0 0 2px rgba(229,9,20,.55),0 8px 22px rgba(0,0,0,.6)}
-.card.pin .poster::after{content:'PINNED';position:absolute;top:10px;right:10px;z-index:2;background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;font-size:.6rem;font-weight:800;letter-spacing:.6px;padding:3px 8px;border-radius:99px;box-shadow:0 4px 14px rgba(229,9,20,.65)}
-
-/* 📌 dedicated pinned section */
-#pinned{padding-top:20px;padding-bottom:10px}
-#pinned .title{font-size:1.35rem}
-
 /* library */
 .bar{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
 .search{flex:1 1 300px;max-width:420px;padding:14px 18px;border-radius:12px;border:1px solid var(--bd);background:var(--s1);color:#fff;font:inherit;transition:border-color .2s,box-shadow .2s}
@@ -180,28 +172,16 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 </head>
 <body>
 
-<!-- 🎬 Dynamic Background Slideshow (20 Anime/Cinematic Images) -->
+<!-- 🎬 Dynamic Background Slideshow (World Famous Movies & Series) -->
 <div class="bg-slideshow" id="bgSlideshow">
-  <div class="bg-slide active" style="background-image: url('https://images.unsplash.com/photo-1578632767115-351597cf2477?w=1920&q=80');"></div>
-  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1541562232579-512a21360020?w=1920&q=80');"></div>
-  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=1920&q=80');"></div>
-  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1512418490979-92798cec1380?w=1920&q=80');"></div>
-  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=1920&q=80');"></div>
-  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1534447677768-be436bb09401?w=1920&q=80');"></div>
-  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1920&q=80');"></div>
-  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1920&q=80');"></div>
-  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=1920&q=80');"></div>
-  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1580136608260-4eb11f4b9306?w=1920&q=80');"></div>
-  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1553943917-3db63fef9f2a?w=1920&q=80');"></div>
-  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1519638831568-d9897f54ed69?w=1920&q=80');"></div>
-  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1580477667995-2b94f01c9516?w=1920&q=80');"></div>
-  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1560972550-aba3456b5564?w=1920&q=80');"></div>
-  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1533158307587-828f0a76ef46?w=1920&q=80');"></div>
-  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1520013817300-1f4c1cb245ef?w=1920&q=80');"></div>
-  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1506744626753-efe3b3d5b70c?w=1920&q=80');"></div>
-  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1536250853075-e8504ee040b9?w=1920&q=80');"></div>
-  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1542332213-31f87348057f?w=1920&q=80');"></div>
-  <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1920&q=80');"></div>
+  <div class="bg-slide active" style="background-image: url('https://image.tmdb.org/t/p/original/56v2KjBlU4XaOv9rVYEQypROD7P.jpg');"></div> <!-- Stranger Things -->
+  <div class="bg-slide" style="background-image: url('https://image.tmdb.org/t/p/original/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg');"></div> <!-- Avengers Endgame -->
+  <div class="bg-slide" style="background-image: url('https://image.tmdb.org/t/p/original/4HodYYKEIsGOdinkGi2Ucz6X9i0.jpg');"></div> <!-- Attack on Titan -->
+  <div class="bg-slide" style="background-image: url('https://image.tmdb.org/t/p/original/xu9zaAevzQ5nnrsXN6JcahLnG4i.jpg');"></div> <!-- Interstellar -->
+  <div class="bg-slide" style="background-image: url('https://image.tmdb.org/t/p/original/2OMB0ynKlyIenMJWI2Dy9IWT4c.jpg');"></div> <!-- Game of Thrones -->
+  <div class="bg-slide" style="background-image: url('https://image.tmdb.org/t/p/original/9xv9cC29K0T4g3wE8rE0g3n1n3y.jpg');"></div> <!-- Squid Game (K-Drama) -->
+  <div class="bg-slide" style="background-image: url('https://image.tmdb.org/t/p/original/14QbnygCuTO0vl7TAPFp0YIOp9W.jpg');"></div> <!-- Spider-Man No Way Home -->
+  <div class="bg-slide" style="background-image: url('https://image.tmdb.org/t/p/original/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg');"></div> <!-- Breaking Bad -->
 </div>
 <div class="bg-overlay"></div>
 
@@ -218,7 +198,7 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
   </div>
   <button class="tg" id="tg" aria-label="Menu"><span></span><span></span><span></span></button>
   <nav class="nav-links" id="links">
-   <a href="#pinned">Top pick</a><a href="#movies">Movies</a><a href="#series">TV Series</a><a href="#library">Library</a>
+   <a href="#movies">Movies</a><a href="#series">TV Series</a><a href="#library">Library</a>
    <a href="https://t.me/evudocinema" target="_blank" rel="noopener" class="btn red sm">Join Telegram</a>
   </nav>
  </div>
@@ -242,11 +222,6 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 </section>
 
 <main>
- <section class="sec" id="pinned"><div class="wrap">
-   <div class="head"><h2 class="title">Pinned drama</h2></div>
-   <div class="row" id="rowPinned"></div>
- </div></section>
-
  <section class="sec" id="movies"><div class="wrap"><div class="head"><h2 class="title">Featured movies</h2></div><div class="row" id="rowMovies"></div></div></section>
  <section class="sec" id="series"><div class="wrap"><div class="head"><h2 class="title">TV series and dramas</h2></div><div class="row" id="rowSeries"></div></div></section>
  <section class="sec" id="library"><div class="wrap">
@@ -297,7 +272,7 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 'use strict';
 
 /* =========================================================================
-   🎬 DYNAMIC BACKGROUND SLIDESHOW LOGIC (20 Images)
+   🎬 DYNAMIC BACKGROUND SLIDESHOW LOGIC
    ========================================================================= */
 const slides = document.querySelectorAll('.bg-slide');
 let currentSlide = 0;
@@ -305,7 +280,7 @@ setInterval(() => {
   slides[currentSlide].classList.remove('active');
   currentSlide = (currentSlide + 1) % slides.length;
   slides[currentSlide].classList.add('active');
-}, 5000); // තත්පර 5න් 5ට පින්තූර මාරු වේ
+}, 5000);
 
 
 /* =========================================================================
@@ -389,7 +364,6 @@ const CFG = {
 const HIM = { eps: 30 };
 const CATS = ['All','Movies','TV Series','Korean Dramas','Animation','Sinhala Dubbed'];
 const HERO_IDS = ['himanthara','empress_105','movie_51'];
-const PIN_ID = 'himanthara';
 
 const MOVIES = [
  {id:'movie_51',title:'Diary of a Wimpy Kid 01',category:'Movies',tags:['Movies','Sinhala Dubbed','Animation'],language:'Sinhala Dubbed',year:'2010',quality:'HD',
@@ -580,38 +554,28 @@ function leaveMovieRoom() {
   currentMovieId = null;
 }
 
-const card = m => `<article class="card ${m.id === PIN_ID ? 'pin' : ''}" data-id="${m.id}">
+const card = m => `<article class="card" data-id="${m.id}">
  <div class="poster sk" data-act="open"><img src="${m.poster}" alt="${m.title}" loading="lazy"><span class="badge">${m.quality}</span>
  <div class="ov"><button class="btn red sm block" data-act="dl">Download</button></div></div>
  <h3 data-act="open">${m.title}</h3><p><span>${m.year}</span>${m.language ? `<span>${m.language}</span>` : ''}</p></article>`;
 
-function renderPinned() {
-  const pin = byId(PIN_ID);
-  $('#rowPinned').innerHTML = pin ? card(pin) : '';
-}
-
 function renderRows() {
-  const pin = byId(PIN_ID);
-  const pinHTML = pin ? card(pin) : '';
-  const movies = MOVIES.filter(m => m.id !== PIN_ID && m.tags.includes('Movies'));
-  const series = MOVIES.filter(m => m.id !== PIN_ID && m.tags.includes('TV Series'));
+  const movies = MOVIES.filter(m => m.tags.includes('Movies'));
+  const series = MOVIES.filter(m => m.tags.includes('TV Series'));
 
   $('#rowMovies').innerHTML = movies.map(card).join('');
-  $('#rowSeries').innerHTML = pinHTML + series.map(card).join('');
+  $('#rowSeries').innerHTML = series.map(card).join('');
 }
 
 function renderLib() {
-  const pin = byId(PIN_ID);
   const matches = MOVIES.filter(m =>
-    m.id !== PIN_ID &&
     (filter === 'All' || m.tags.includes(filter)) &&
     (m.title + m.category + (m.language || '')).toLowerCase().includes(q.toLowerCase())
   );
 
-  let html = pin ? card(pin) : '';
-  html += matches.map(card).join('');
+  let html = matches.map(card).join('');
   if (!matches.length) {
-    html += '<div class="empty"><h3>No other matches found</h3><p>Try a different keyword.</p></div>';
+    html = '<div class="empty"><h3>No matches found</h3><p>Try a different keyword.</p></div>';
   }
   $('#grid').innerHTML = html;
 }
@@ -742,7 +706,6 @@ $('#links').onclick = e => { if (e.target.tagName === 'A') $('#links').classList
 window.addEventListener('scroll', () => $('#nav').classList.toggle('sc', scrollY > 40), { passive: true });
 
 $('#yr').textContent = new Date().getFullYear();
-renderPinned();
 renderRows();
 renderChips();
 renderLib();
