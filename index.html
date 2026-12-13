@@ -19,25 +19,11 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--fb);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
 body.lock{overflow:hidden}
 
-/* =========================================
-   🎬 DYNAMIC BACKGROUND SLIDESHOW (World Famous)
-   ========================================= */
-.bg-slideshow {
-  position: fixed; inset: 0; z-index: -10; overflow: hidden;
-  background-color: #000;
-}
-.bg-slide {
-  position: absolute; inset: 0;
-  background-size: cover; background-position: center;
-  opacity: 0; transition: opacity 2s ease-in-out;
-  background-color: #111;
-}
+/* 🎬 DYNAMIC BACKGROUND SLIDESHOW */
+.bg-slideshow { position: fixed; inset: 0; z-index: -10; overflow: hidden; background-color: #000; }
+.bg-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 2s ease-in-out; background-color: #111; }
 .bg-slide.active { opacity: 1; }
-/* පසුබිම අඳුරු කරන පටලය (අකුරු හොඳට පේන්න) */
-.bg-overlay {
-  position: fixed; inset: 0; z-index: -9; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(7,6,10,0.7) 0%, rgba(7,6,10,0.9) 50%, rgba(7,6,10,1) 100%);
-}
+.bg-overlay { position: fixed; inset: 0; z-index: -9; pointer-events: none; background: linear-gradient(to bottom, rgba(7,6,10,0.7) 0%, rgba(7,6,10,0.9) 50%, rgba(7,6,10,1) 100%); }
 
 /* ❄️ Snow Canvas (Only Top Area) */
 #snow-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 90; opacity: 0.5; }
@@ -110,6 +96,9 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 .poster.ok{animation:none}
 @keyframes sh{to{background-position:-200% 0}}
 .badge{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2);font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:99px}
+/* 🎄 Christmas Badge */
+.xmas-badge { position: absolute; top: 10px; right: 10px; background: linear-gradient(135deg, #064e3b, #16a34a); color: #fff; font-size: .65rem; font-weight: 800; padding: 3px 8px; border-radius: 99px; z-index: 2; border: 1px solid #4ade80; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.5); }
+
 .ov{position:absolute;inset:auto 0 0 0;padding:40px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.92));opacity:0;transform:translateY(10px);transition:all .3s}
 .card:hover .ov,.card:focus-within .ov{opacity:1;transform:none}
 .card h3{font-size:1rem;margin:12px 0 4px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -172,20 +161,18 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 </head>
 <body>
 
-<!-- 🎬 Dynamic Background Slideshow (World Famous Movies & Series) -->
+<!-- 🎬 Dynamic Background Slideshow -->
 <div class="bg-slideshow" id="bgSlideshow">
-  <div class="bg-slide active" style="background-image: url('https://image.tmdb.org/t/p/original/56v2KjBlU4XaOv9rVYEQypROD7P.jpg');"></div> <!-- Stranger Things -->
-  <div class="bg-slide" style="background-image: url('https://image.tmdb.org/t/p/original/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg');"></div> <!-- Avengers Endgame -->
-  <div class="bg-slide" style="background-image: url('https://image.tmdb.org/t/p/original/4HodYYKEIsGOdinkGi2Ucz6X9i0.jpg');"></div> <!-- Attack on Titan -->
-  <div class="bg-slide" style="background-image: url('https://image.tmdb.org/t/p/original/xu9zaAevzQ5nnrsXN6JcahLnG4i.jpg');"></div> <!-- Interstellar -->
-  <div class="bg-slide" style="background-image: url('https://image.tmdb.org/t/p/original/2OMB0ynKlyIenMJWI2Dy9IWT4c.jpg');"></div> <!-- Game of Thrones -->
-  <div class="bg-slide" style="background-image: url('https://image.tmdb.org/t/p/original/9xv9cC29K0T4g3wE8rE0g3n1n3y.jpg');"></div> <!-- Squid Game (K-Drama) -->
-  <div class="bg-slide" style="background-image: url('https://image.tmdb.org/t/p/original/14QbnygCuTO0vl7TAPFp0YIOp9W.jpg');"></div> <!-- Spider-Man No Way Home -->
-  <div class="bg-slide" style="background-image: url('https://image.tmdb.org/t/p/original/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg');"></div> <!-- Breaking Bad -->
+  <div class="bg-slide active" style="background-image: url('https://image.tmdb.org/t/p/original/56v2KjBlU4XaOv9rVYEQypROD7P.jpg');"></div>
+  <div class="bg-slide" style="background-image: url('https://image.tmdb.org/t/p/original/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg');"></div>
+  <div class="bg-slide" style="background-image: url('https://image.tmdb.org/t/p/original/4HodYYKEIsGOdinkGi2Ucz6X9i0.jpg');"></div>
+  <div class="bg-slide" style="background-image: url('https://image.tmdb.org/t/p/original/xu9zaAevzQ5nnrsXN6JcahLnG4i.jpg');"></div>
+  <div class="bg-slide" style="background-image: url('https://image.tmdb.org/t/p/original/2OMB0ynKlyIenMJWI2Dy9IWT4c.jpg');"></div>
+  <div class="bg-slide" style="background-image: url('https://image.tmdb.org/t/p/original/9xv9cC29K0T4g3wE8rE0g3n1n3y.jpg');"></div>
 </div>
 <div class="bg-overlay"></div>
 
-<!-- ❄️ SNOW CANVAS (Only Top Area) -->
+<!-- ❄️ SNOW CANVAS -->
 <canvas id="snow-canvas"></canvas>
 
 <header class="nav" id="nav">
@@ -222,6 +209,12 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 </section>
 
 <main>
+ <!-- 🎄 Christmas Special Section -->
+ <section class="sec" id="christmas"><div class="wrap">
+   <div class="head"><h2 class="title">🎄 Christmas Special</h2></div>
+   <div class="row" id="rowChristmas"></div>
+ </div></section>
+
  <section class="sec" id="movies"><div class="wrap"><div class="head"><h2 class="title">Featured movies</h2></div><div class="row" id="rowMovies"></div></div></section>
  <section class="sec" id="series"><div class="wrap"><div class="head"><h2 class="title">TV series and dramas</h2></div><div class="row" id="rowSeries"></div></div></section>
  <section class="sec" id="library"><div class="wrap">
@@ -282,9 +275,8 @@ setInterval(() => {
   slides[currentSlide].classList.add('active');
 }, 5000);
 
-
 /* =========================================================================
-   ❄️ SNOWFALL EFFECT (Only Top Area)
+   ❄️ SNOWFALL EFFECT
    ========================================================================= */
 const canvas = document.getElementById('snow-canvas');
 const ctx = canvas.getContext('2d');
@@ -292,55 +284,28 @@ let width, height;
 let flakes = [];
 const topArea = 250;
 
-function resizeCanvas() {
-  width = canvas.width = window.innerWidth;
-  height = canvas.height = window.innerHeight;
-}
-
+function resizeCanvas() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
 function initSnow() {
-  resizeCanvas();
-  flakes = [];
+  resizeCanvas(); flakes = [];
   for (let i = 0; i < 60; i++) { 
-    flakes.push({
-      x: Math.random() * width,
-      y: Math.random() * topArea,
-      r: Math.random() * 2.5 + 0.5,
-      d: Math.random() * 1.5 + 0.5,
-      wind: Math.random() * 1.5 - 0.75
-    });
+    flakes.push({ x: Math.random() * width, y: Math.random() * topArea, r: Math.random() * 2.5 + 0.5, d: Math.random() * 1.5 + 0.5, wind: Math.random() * 1.5 - 0.75 });
   }
 }
-
 function drawSnow() {
-  ctx.clearRect(0, 0, width, height);
-  ctx.fillStyle = "rgba(255, 255, 255, 0.6)";
-  ctx.beginPath();
+  ctx.clearRect(0, 0, width, height); ctx.fillStyle = "rgba(255, 255, 255, 0.6)"; ctx.beginPath();
   for (let i = 0; i < flakes.length; i++) {
-    let f = flakes[i];
-    ctx.moveTo(f.x, f.y);
-    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+    let f = flakes[i]; ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
   }
-  ctx.fill();
-  updateSnow();
+  ctx.fill(); updateSnow();
 }
-
 function updateSnow() {
   for (let i = 0; i < flakes.length; i++) {
-    let f = flakes[i];
-    f.y += f.d;
-    f.x += Math.sin(f.y / 40) * 0.5 + f.wind;
-    if (f.y > topArea) {
-      f.y = -10;
-      f.x = Math.random() * width;
-    }
-    if (f.x > width) f.x = 0;
-    if (f.x < 0) f.x = width;
+    let f = flakes[i]; f.y += f.d; f.x += Math.sin(f.y / 40) * 0.5 + f.wind;
+    if (f.y > topArea) { f.y = -10; f.x = Math.random() * width; }
+    if (f.x > width) f.x = 0; if (f.x < 0) f.x = width;
   }
 }
-
-initSnow();
-setInterval(drawSnow, 33);
-window.addEventListener('resize', initSnow);
+initSnow(); setInterval(drawSnow, 33); window.addEventListener('resize', initSnow);
 
 
 /* =========================================================================
@@ -362,10 +327,15 @@ const CFG = {
   wait: 15
 };
 const HIM = { eps: 30 };
-const CATS = ['All','Movies','TV Series','Korean Dramas','Animation','Sinhala Dubbed'];
-const HERO_IDS = ['himanthara','empress_105','movie_51'];
+const CATS = ['All','Movies','TV Series','Korean Dramas','Animation','Sinhala Dubbed', 'Christmas Special'];
+const HERO_IDS = ['grinch_2018','himanthara','empress_105'];
 
 const MOVIES = [
+ /* 👇 The Grinch (2018) - Direct Telegram Link 👇 */
+ {id:'grinch_2018',title:'The Grinch (2018)',category:'Christmas Special',tags:['Movies','Sinhala Dubbed','Christmas Special'],language:'Sinhala Dubbed',year:'2018',quality:'HD',
+  poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/IMG_1884_95674673-8a1b-422a-a6ed-1a31fc154d26.avif', 
+  overview:'A grumpy Grinch plots to ruin Christmas for the village of Whoville. (Sinhala Dubbed)',kind:'direct_link',key:'https://t.me/evudocinema/73'},
+
  {id:'movie_51',title:'Diary of a Wimpy Kid 01',category:'Movies',tags:['Movies','Sinhala Dubbed','Animation'],language:'Sinhala Dubbed',year:'2010',quality:'HD',
   poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/p7876903_p_v8_ar.jpg', 
   overview:'Greg Heffley enters middle school, where he must navigate the challenges of fitting in while dealing with his older brother Rodrick.',kind:'single',key:'movie_51'},
@@ -556,13 +526,16 @@ function leaveMovieRoom() {
 
 const card = m => `<article class="card" data-id="${m.id}">
  <div class="poster sk" data-act="open"><img src="${m.poster}" alt="${m.title}" loading="lazy"><span class="badge">${m.quality}</span>
+ ${m.tags.includes('Christmas Special') ? '<span class="xmas-badge">🎄 Christmas</span>' : ''}
  <div class="ov"><button class="btn red sm block" data-act="dl">Download</button></div></div>
  <h3 data-act="open">${m.title}</h3><p><span>${m.year}</span>${m.language ? `<span>${m.language}</span>` : ''}</p></article>`;
 
 function renderRows() {
-  const movies = MOVIES.filter(m => m.tags.includes('Movies'));
+  const xmasMovies = MOVIES.filter(m => m.tags.includes('Christmas Special'));
+  const movies = MOVIES.filter(m => m.tags.includes('Movies') && !m.tags.includes('Christmas Special'));
   const series = MOVIES.filter(m => m.tags.includes('TV Series'));
 
+  $('#rowChristmas').innerHTML = xmasMovies.map(card).join('');
   $('#rowMovies').innerHTML = movies.map(card).join('');
   $('#rowSeries').innerHTML = series.map(card).join('');
 }
@@ -635,7 +608,17 @@ function openEps() {
   if (s.options.length !== HIM.eps) s.innerHTML = Array.from({length: HIM.eps}, (_, i) => `<option value="${i + 1}">Episode ${pad(i + 1)}</option>`).join('');
   setQ('480p'); openM($('#mEp'));
 }
-function request(m) { m.kind === 'episodes' ? openEps() : openDl(m.key, m.title); }
+
+/* 👇 Direct link එක මෙතන වැඩ කරනවා 👇 */
+function request(m) { 
+  if (m.kind === 'direct_link') {
+    window.open(m.key, '_blank'); 
+  } else if (m.kind === 'episodes') {
+    openEps(); 
+  } else {
+    openDl(m.key, m.title); 
+  }
+}
 
 const dl = { key: null, end: 0, t: null };
 function openDl(key, title) { resetDl(); dl.key = key; $('#dlT').textContent = title; openM($('#mDl')); }
