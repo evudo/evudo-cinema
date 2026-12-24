@@ -84,11 +84,11 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 .title{font-size:1.5rem;display:flex;align-items:center;gap:12px}
 .title::before{content:'';width:4px;height:24px;border-radius:4px;background:var(--red);box-shadow:0 0 14px var(--red)}
-.row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 4px 18px;scrollbar-width:thin;scrollbar-color:var(--bd) transparent}
-.row .card{flex:0 0 clamp(150px,18vw,200px);scroll-snap-align:start}
+.row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 4px 18px;scrollbar-width:thin;scrollbar-color:var(--bd) transparent;align-items:flex-start}
+.row .card{flex:0 0 clamp(150px,18vw,200px);width:clamp(150px,18vw,200px);min-width:0;scroll-snap-align:start}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px}
-.card{cursor:pointer}
-.poster{position:relative;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:var(--s1);box-shadow:0 8px 22px rgba(0,0,0,.5);transition:transform .3s,box-shadow .3s}
+.card{cursor:pointer;min-width:0}
+.poster{position:relative;width:100%;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:var(--s1);box-shadow:0 8px 22px rgba(0,0,0,.5);transition:transform .3s,box-shadow .3s}
 .card:hover .poster{transform:translateY(-6px);box-shadow:0 18px 40px -8px rgba(229,9,20,.45),0 0 0 1px rgba(255,255,255,.15)}
 .poster img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s,transform .5s}
 .poster.ok img{opacity:1}.card:hover .poster img{transform:scale(1.06)}
@@ -333,8 +333,6 @@ const HERO_IDS = ['grinch_2018','himanthara','empress_105'];
 const MOVIES = [
  /* 🎄 ======================================================
     CHRISTMAS SPECIAL COLLECTION (Only in Christmas section)
-    සියල්ලම කෙලින්ම Telegram Channel posts වලට යනවා —
-    ඇඩ් නෑ, බොට් නෑ. kind:'direct_link' + key:'telegram link'
     ====================================================== */
 
  {id:'grinch_2018',title:'The Grinch (2018)',category:'Christmas Special',tags:['Christmas Special'],language:'Sinhala Dubbed',year:'2018',quality:'HD',
@@ -362,7 +360,7 @@ const MOVIES = [
   overview:'A simple act of kindness always sparks another, as a young postman and a reclusive toymaker form an unlikely friendship. (Sinhala Subtitles)',
   kind:'direct_link',key:'https://t.me/evudocinema/113'},
 
- /* ─────────── අනිත් ෆිල්ම් (යථා පරිදි) ─────────── */
+ /* ─────────── අනිත් ෆිල්ම් ─────────── */
 
  {id:'movie_51',title:'Diary of a Wimpy Kid 01',category:'Movies',tags:['Movies','Sinhala Dubbed','Animation'],language:'Sinhala Dubbed',year:'2010',quality:'HD',
   poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/p7876903_p_v8_ar.jpg', 
@@ -423,7 +421,6 @@ function startDemoGlobal() {
   if (demoGlobalT) return;
   let n = 20 + Math.floor(Math.random() * 22);
   paintGlobalCount(n);
-
   const tick = () => {
     const delta = Math.floor(Math.random() * 6) - 2;
     n += (delta === 0 ? 1 : delta);
@@ -443,7 +440,6 @@ function startDemoRoom(id) {
     if (el) el.textContent = n;
   };
   set();
-
   const tick = () => {
     n += Math.floor(Math.random() * 5) - 2;
     if (n < 1)  n = 1 + Math.floor(Math.random() * 3);
@@ -478,7 +474,6 @@ async function initFirebase() {
     startDemoGlobal();
     return;
   }
-
   if (typeof firebase === 'undefined') {
     const load = src => new Promise((res, rej) => {
       const s = document.createElement('script');
@@ -493,26 +488,21 @@ async function initFirebase() {
       return;
     }
   }
-
   if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
   db = firebase.database();
   sessionId = makeSessionId();
-
   const globalRef = db.ref('global_watching');
   globalUserRef = globalRef.child(sessionId);
-
   db.ref('.info/connected').on('value', snap => {
     if (snap.val() !== true) return;
     globalUserRef.onDisconnect().remove();
     globalUserRef.set(true);
-
     if (currentMovieId) {
       const id = currentMovieId;
       leaveMovieRoom();
       joinMovieRoom(id);
     }
   });
-
   globalRef.on('value', snap => {
     const count = countTrue(snap.val());
     paintGlobalCount(count === 0 ? 1 : count);
@@ -523,11 +513,9 @@ function joinMovieRoom(id) {
   leaveMovieRoom();
   currentMovieId = id;
   if (!db || !sessionId) { startDemoRoom(id); return; }
-
   movieUserRef = db.ref('watching/' + id + '/' + sessionId);
   movieUserRef.onDisconnect().remove();
   movieUserRef.set(true);
-
   movieRoomRef = db.ref('watching/' + id);
   movieRoomCb = snap => {
     const c = countTrue(snap.val());
@@ -562,7 +550,6 @@ function renderRows() {
   const xmasMovies = MOVIES.filter(m => m.tags.includes('Christmas Special'));
   const movies = MOVIES.filter(m => m.tags.includes('Movies') && !m.tags.includes('Christmas Special'));
   const series = MOVIES.filter(m => m.tags.includes('TV Series'));
-
   $('#rowChristmas').innerHTML = xmasMovies.map(card).join('');
   $('#rowMovies').innerHTML = movies.map(card).join('');
   $('#rowSeries').innerHTML = series.map(card).join('');
@@ -573,7 +560,6 @@ function renderLib() {
     (filter === 'All' || m.tags.includes(filter)) &&
     (m.title + m.category + (m.language || '')).toLowerCase().includes(q.toLowerCase())
   );
-
   let html = matches.map(card).join('');
   if (!matches.length) {
     html = '<div class="empty"><h3>No matches found</h3><p>Try a different keyword.</p></div>';
@@ -610,9 +596,7 @@ function openDetails(m) {
   let ex = '';
   if (m.season) ex += `<div><b>Season</b> ${m.season}</div>`;
   if (m.episode) ex += `<div><b>Episode</b> ${m.episode}</div>`;
-
   const watchHTML = `<span class="wpill"><span class="dot"></span><span id="modal-watch-num">…</span> watching</span>`;
-
   $('#dBody').innerHTML = `<div class="dg"><img src="${m.poster}" alt="${m.title}"><div>
    <h2 class="mt" style="display:flex;align-items:center;flex-wrap:wrap;gap:4px">${m.title} ${watchHTML}</h2>
    <div class="meta">
@@ -624,7 +608,6 @@ function openDetails(m) {
    </div>
    <p style="color:var(--mu);margin:14px 0 0;font-size:.92rem;line-height:1.65">${m.overview}</p>
    <button class="btn red block" style="margin-top:24px" data-act="dl" data-id="${m.id}">Get download link</button></div></div>`;
-
   openM($('#mDetails'));
   joinMovieRoom(m.id);
 }
@@ -637,7 +620,6 @@ function openEps() {
   setQ('480p'); openM($('#mEp'));
 }
 
-/* 👇 Direct link එක මෙතන වැඩ කරනවා 👇 */
 function request(m) { 
   if (m.kind === 'direct_link') {
     window.open(m.key, '_blank'); 
@@ -683,17 +665,14 @@ $('#epGo').onclick = () => {
 
 document.addEventListener('click', e => {
   const t = e.target;
-
   const close = t.closest('[data-close]'); if (close) return closeM(close.closest('.modal'));
   const hero = t.closest('[data-hero]'); if (hero) { setHero(+hero.dataset.hero); return autoHero(); }
   const chip = t.closest('[data-chip]'); if (chip) { filter = chip.dataset.chip; renderChips(); return renderLib(); }
   const qb = t.closest('.q'); if (qb) return setQ(qb.dataset.q);
-
   const act = t.closest('[data-act]'); if (!act) return;
   const host = act.closest('[data-id]');
   const id = host ? host.dataset.id : act.dataset.id;
   const m = byId(id); if (!m) return;
-
   if (act.dataset.act === 'dl') {
     closeM($('#mDetails'));
     request(m);
