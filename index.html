@@ -79,23 +79,29 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:.3s}
 .modal.open{opacity:1;visibility:visible}
 .bk{position:absolute;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px)}
-.panel{position:relative;width:100%;max-width:480px;background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--bd);border-radius:18px;padding:26px;max-height:92vh;overflow-y:auto}
-.panel.wide{max-width:700px}
-.x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;font-size:1.4rem;background:rgba(255,255,255,.08);z-index:5}
+.panel{position:relative;width:100%;max-width:520px;background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--bd);border-radius:18px;padding:26px;max-height:92vh;overflow-y:auto}
+.panel.wide{max-width:860px}
+.x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;font-size:1.4rem;background:rgba(255,255,255,.12);z-index:20}
 .dg{display:grid;grid-template-columns:200px 1fr;gap:24px}.dg img{border-radius:12px;aspect-ratio:2/3;object-fit:cover}
 .meta{margin-top:12px;font-size:.9rem;line-height:2}.meta b{color:var(--mu);font-weight:500;display:inline-block;width:90px}
-.ep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;margin-top:14px}
-.ep-btn{padding:11px 8px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;font-weight:600;text-align:center;font-size:.9rem;color:#fff}
-.ep-btn:hover{background:var(--red);border-color:var(--red)}
+.ep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;margin-top:14px}
+.ep-btn{padding:12px 8px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;font-weight:600;text-align:center;font-size:.9rem;transition:.18s}
+.ep-btn:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-2px)}
+.him-head{display:flex;gap:14px;align-items:center;margin-bottom:14px;padding-right:36px}
+.him-head img{width:54px;height:80px;border-radius:8px;object-fit:cover;flex-shrink:0}
+.him-note{color:var(--mu);font-size:.86rem;margin:4px 0 0}
 @media(max-width:820px){.nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;padding:20px 4%;background:rgba(7,6,10,.96)}.nav-links.open{display:flex}.tg{display:flex}.hgrid{grid-template-columns:1fr}.hposter{display:none}.dg{grid-template-columns:1fr}.dg img{max-width:170px;margin:0 auto}.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
 </style>
+<!--
+  Paste your real Adsterra Popunder script tag here (do not leave "..." in the URL).
+-->
 </head>
 <body>
 <header class="nav" id="nav">
  <div class="wrap nav-in">
   <a href="#" class="logo"><img src="https://raw.githubusercontent.com/evudo/evudo-cinema/main/photo_2026-12-10_23-06-00.jpg" alt="EVUDO" class="logo-img"></a>
   <div class="live" id="live"><span class="dot"></span><b>Connecting…</b></div>
-  <button class="tg" id="tg"><span></span><span></span><span></span></button>
+  <button class="tg" id="tg" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
   <nav class="nav-links" id="links">
    <a href="#movies">Movies</a><a href="#series">TV Series</a><a href="#library">Library</a>
    <a href="https://t.me/evudocinema" target="_blank" rel="noopener" class="btn red sm">Join Telegram Channel</a>
@@ -142,27 +148,32 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
   <div><h4>Browse</h4><ul><li><a href="#movies">Movies</a></li><li><a href="#series">TV Series</a></li><li><a href="#library">Korean Dramas</a></li></ul></div>
   <div><h4>Connect</h4><ul>
    <li><a href="https://t.me/evudocinema" target="_blank" rel="noopener">Telegram Channel</a></li>
-   <li><a href="https://t.me/EvudoCinema_bot" target="_blank" rel="noopener">Telegram Bot</a></li>
    <li><a href="https://www.facebook.com/share/1EErEP7xid/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook Page</a></li>
    <li><a href="https://www.tiktok.com/@evudo.co?_r=1&_t=ZS-9C7CWzyt4lx" target="_blank" rel="noopener">TikTok</a></li></ul></div>
  </div>
  <div class="fb"><span>&copy; <span id="yr"></span> EVUDO CINEMA. All rights reserved.</span><span>Developed by EVUDO</span></div>
 </div></footer>
 
-<!-- Details Modal -->
-<div class="modal" id="mDetails"><div class="bk" data-close></div><div class="panel wide"><button class="x" data-close>&times;</button><div id="dBody"></div></div></div>
+<!-- Movie Details Modal -->
+<div class="modal" id="mDetails"><div class="bk" data-close></div><div class="panel wide"><button class="x" data-close aria-label="Close">&times;</button><div id="dBody"></div></div></div>
 
-<!-- Himanthara Episodes Modal (No Video Player — Click ➔ Pop Ad ➔ Bot) -->
-<div class="modal" id="mEp"><div class="bk" data-close></div><div class="panel">
- <button class="x" data-close>&times;</button>
- <h2 style="margin-bottom:8px">Himanthara (HD)</h2>
- <p style="color:var(--mu);margin:0 0 16px;font-size:.9rem">Episode එකක් තෝරන්න (Ep 1 – 16). එබූ විට Bot හරහා ෆයිල් එක ලැබෙනවා.</p>
+<!-- Himanthara HD Episodes Modal (NO Video Player — Pop Ad + Telegram Bot) -->
+<div class="modal" id="mHim"><div class="bk" data-close></div><div class="panel">
+ <button class="x" data-close aria-label="Close">&times;</button>
+ <div class="him-head">
+  <img src="https://raw.githubusercontent.com/evudo/evudo-cinema/main/Descendants%20of%20the%20Sun_%20%E0%B7%84%E0%B7%92%E0%B6%BB%E0%B7%94%E0%B6%A2%E0%B7%8F%E0%B6%BB%E0%B7%8F.png" alt="Himanthara">
+  <div>
+   <h2 style="font-size:1.35rem">Himanthara (Sinhala Dub)</h2>
+   <p class="him-note">HD Episode එකක් තෝරන්න (Ep 01 – Ep 16) • Telegram Bot</p>
+  </div>
+ </div>
  <div class="ep-grid" id="himGrid"></div>
+ <button class="btn red block" style="margin-top:18px" id="himBotMenuBtn">Open Full Bot Menu</button>
 </div></div>
 
-<!-- Empress Modal -->
+<!-- The Remarried Empress Episodes Modal -->
 <div class="modal" id="mEmp"><div class="bk" data-close></div><div class="panel">
- <button class="x" data-close>&times;</button>
+ <button class="x" data-close aria-label="Close">&times;</button>
  <h2 style="margin-bottom:8px">The Remarried Empress</h2>
  <p style="color:var(--mu);margin:0 0 16px">Episode එකක් තෝරන්න (Ep 1 - Ep 10)</p>
  <div class="ep-grid" id="empGrid"></div>
@@ -173,9 +184,20 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 'use strict';
 
 const CFG = {
-  bot: 'https://t.me/EvudoCinema_bot?start=',
-  adUrl: 'https://asiafilm.org/4/0314949a70d2dbe057b2d3a3cfdb8b62'
+  // ✅ ඔයාගේ Telegram Bot username එක වෙනස් නම් මෙතන update කරන්න (අන්තිමට ?start= තියන්න)
+  botBaseUrl: 'https://t.me/EvudoCinema_bot?start=',
+  botMenuUrl: 'https://t.me/EvudoCinema_bot',
+  adUrl: 'https://asiafilm.org/4/0314949a70d2dbe057b2d3a3cfdb8b62',
+  // Live count endpoint (optional JSON: { "count": 42 })
+  liveCountUrl: ''
 };
+
+const HIM = { epsHD: 16 };
+const HIM_POSTER = 'https://raw.githubusercontent.com/evudo/evudo-cinema/main/Descendants%20of%20the%20Sun_%20%E0%B7%84%E0%B7%92%E0%B6%BB%E0%B7%94%E0%B6%A2%E0%B7%8F%E0%B6%BB%E0%B7%8F.png';
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
 
 function openPopAd(after) {
   if (CFG.adUrl) {
@@ -187,11 +209,11 @@ function openPopAd(after) {
       document.body.appendChild(a);
       a.click();
       a.remove();
-    } catch (e) {
-      window.open(CFG.adUrl, '_blank');
+    } catch (_) {
+      window.open(CFG.adUrl, '_blank', 'noopener,noreferrer');
     }
   }
-  if (typeof after === 'function') setTimeout(after, 800);
+  if (typeof after === 'function') setTimeout(after, 450);
 }
 
 const AD_UNITS = {
@@ -200,13 +222,15 @@ const AD_UNITS = {
   mobile: { key:'d36d19ed89431ac584d582f8cff9ae70', width:320, height:50, src:'https://bancadeltempoidea.org/22/d36d19ed89431ac584d582f8cff9ae70' }
 };
 
+const mobileMQ = window.matchMedia('(max-width:820px)');
+
 function mountAd(container, code) {
   if (!container || !code || container.dataset.mounted) return;
   container.dataset.mounted = '1';
   const frame = document.createElement('iframe');
   frame.width = code.width; frame.height = code.height;
   frame.style.width = code.width + 'px'; frame.style.height = code.height + 'px';
-  frame.style.border = '0'; frame.setAttribute('frameborder','0');
+  frame.style.border = '0'; frame.setAttribute('frameborder', '0');
   container.appendChild(frame);
   const doc = frame.contentWindow.document;
   doc.open();
@@ -216,9 +240,19 @@ function mountAd(container, code) {
   </body></html>`);
   doc.close();
 }
-document.querySelectorAll('[data-ad]').forEach(el => mountAd(el, AD_UNITS[el.dataset.ad]));
 
-const CATS = ['All','TV Series','Korean Dramas','Sinhala Dubbed','Christmas Special'];
+function mountVisibleAds() {
+  const isMobile = mobileMQ.matches;
+  document.querySelectorAll('[data-ad]').forEach(el => {
+    if (el.classList.contains('ad-desktop') && isMobile) return;
+    if (el.classList.contains('ad-mobile') && !isMobile) return;
+    mountAd(el, AD_UNITS[el.dataset.ad]);
+  });
+}
+mountVisibleAds();
+if (mobileMQ.addEventListener) mobileMQ.addEventListener('change', mountVisibleAds);
+
+const CATS = ['All','Movies','TV Series','Korean Dramas','Animation','Sinhala Dubbed','Christmas Special'];
 const HERO_IDS = ['himanthara','grinch_2018','empress_105'];
 
 const EMPRESS_LINKS = {
@@ -229,7 +263,7 @@ const EMPRESS_LINKS = {
 
 const MOVIES = [
  {id:'himanthara',top:true,title:'Himanthara (Sinhala Dub)',category:'TV Series',tags:['TV Series','Korean Dramas','Sinhala Dubbed'],language:'Sinhala Dubbed',year:'2016',quality:'HD',
-  poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/Descendants%20of%20the%20Sun_%20%E0%B7%84%E0%B7%92%E0%B6%BB%E0%B7%94%E0%B6%A2%E0%B7%8F%E0%B6%BB%E0%B7%8F.png', kind:'himanthara_hd'},
+  poster:HIM_POSTER, kind:'himanthara_hd'},
  {id:'grinch_2018',title:'The Grinch (2018)',category:'Christmas Special',tags:['Christmas Special'],language:'Sinhala Dubbed',year:'2018',quality:'HD',
   poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/IMG_1884_95674673-8a1b-422a-a6ed-1a31fc154d26.avif', kind:'direct_link',key:'https://t.me/evudocinema/75'},
  {id:'home_alone_1990',title:'Home Alone (1990)',category:'Christmas Special',tags:['Christmas Special'],language:'Sinhala Dubbed',year:'1990',quality:'HD',
@@ -249,10 +283,13 @@ const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
 const byId = id => MOVIES.find(m => m.id === id);
 const pad = n => String(n).padStart(2, '0');
 const PH = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><rect width="400" height="600" fill="#121016"/><text x="200" y="300" fill="#E50914" font-size="40" font-family="Arial" font-weight="bold" text-anchor="middle">EVUDO</text></svg>');
-document.addEventListener('error', e => { const i = e.target; if (i.tagName === 'IMG' && !i.dataset.f) { i.dataset.f = 1; i.src = PH; } }, true);
+document.addEventListener('error', e => { const i = e.target; if (i && i.tagName === 'IMG' && !i.dataset.f) { i.dataset.f = '1'; i.src = PH; } }, true);
 
 let demoGlobalT = null;
-function paintGlobalCount(display) { const el = $('#live'); if (el) el.innerHTML = `<span class="dot"></span><b>${display}</b>&nbsp;Watching`; }
+function stopDemoGlobal() {
+  if (demoGlobalT) { clearTimeout(demoGlobalT); demoGlobalT = null; }
+}
+function paintGlobalCount(display) { const el = $('#live'); if (el) el.innerHTML = `<span class="dot"></span><b>${esc(display)}</b>&nbsp;Watching`; }
 function startDemoGlobal() {
   if (demoGlobalT) return;
   let n = 20 + Math.floor(Math.random() * 22);
@@ -265,30 +302,58 @@ function startDemoGlobal() {
   };
   demoGlobalT = setTimeout(tick, 3000);
 }
+async function startLiveCount() {
+  if (!CFG.liveCountUrl) return startDemoGlobal();
+  const poll = async () => {
+    try {
+      const r = await fetch(CFG.liveCountUrl, { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const data = await r.json();
+      if (typeof data.count === 'number') {
+        stopDemoGlobal();
+        paintGlobalCount(data.count);
+        return;
+      }
+    } catch (_) {}
+    startDemoGlobal();
+  };
+  poll();
+  setInterval(poll, 15000);
+}
 
-const card = m => `<article class="card" data-id="${m.id}">
- <div class="poster" data-act="dl"><img src="${m.poster}" alt="${m.title}" loading="lazy"><span class="badge">${m.quality}</span>
+const card = m => `<article class="card" data-id="${esc(m.id)}">
+ <div class="poster" data-act="open"><img src="${esc(m.poster)}" alt="${esc(m.title)}" loading="lazy"><span class="badge">${esc(m.quality)}</span>
  ${m.tags.includes('Christmas Special') ? '<span class="xmas-badge">🎄 Christmas</span>' : ''}
  <div class="ov"><button class="btn red sm block" data-act="dl">Watch / Download</button></div></div>
- <h3 data-act="dl">${m.title}</h3><p><span>${m.year}</span>${m.language ? `<span>${m.language}</span>` : ''}</p></article>`;
+ <h3 data-act="open">${esc(m.title)}</h3><p><span>${esc(m.year)}</span>${m.language ? `<span>${esc(m.language)}</span>` : ''}</p></article>`;
 
 function renderRows() {
-  $('#rowPinned').innerHTML = MOVIES.filter(m => m.top).map(card).join('');
-  $('#rowChristmas').innerHTML = MOVIES.filter(m => m.tags.includes('Christmas Special')).map(card).join('');
-  $('#rowMovies').innerHTML = MOVIES.filter(m => m.tags.includes('Movies') && !m.tags.includes('Christmas Special')).map(card).join('');
-  $('#rowSeries').innerHTML = MOVIES.filter(m => m.tags.includes('TV Series')).map(card).join('');
+  const pinned = MOVIES.filter(m => m.top);
+  const xmas = MOVIES.filter(m => m.tags.includes('Christmas Special'));
+  const movies = MOVIES.filter(m => m.tags.includes('Movies') && !m.tags.includes('Christmas Special'));
+  const series = MOVIES.filter(m => m.tags.includes('TV Series'));
+
+  $('#rowPinned').innerHTML = pinned.map(card).join('');
+  $('#rowChristmas').innerHTML = xmas.map(card).join('');
+  $('#rowMovies').innerHTML = movies.map(card).join('');
+  $('#rowSeries').innerHTML = series.map(card).join('');
+
+  $('#christmas').style.display = xmas.length ? '' : 'none';
+  $('#movies').style.display = movies.length ? '' : 'none';
+  $('#series').style.display = series.length ? '' : 'none';
 }
 
 let filter = 'All', q = '';
 function renderLib() {
+  const ql = q.toLowerCase();
   const matches = MOVIES.filter(m =>
     (filter === 'All' || m.tags.includes(filter)) &&
-    (m.title + m.category + (m.language || '')).toLowerCase().includes(q.toLowerCase())
+    (m.title + ' ' + m.category + ' ' + (m.language || '')).toLowerCase().includes(ql)
   );
   $('#grid').innerHTML = matches.length ? matches.map(card).join('') : '<div class="empty"><h3>No matches found</h3></div>';
 }
 function renderChips() {
-  $('#chips').innerHTML = CATS.map(c => `<button class="chip ${c === filter ? 'on' : ''}" data-chip="${c}">${c}</button>`).join('');
+  $('#chips').innerHTML = CATS.map(c => `<button class="chip ${c === filter ? 'on' : ''}" data-chip="${esc(c)}">${esc(c)}</button>`).join('');
 }
 
 let hi = 0, ht;
@@ -296,67 +361,79 @@ function setHero(i) {
   hi = i; const m = byId(HERO_IDS[i]); if (!m) return;
   $('#hbg').style.backgroundImage = `url("${m.poster}")`;
   $('#himg').src = m.poster; $('#himg').alt = m.title;
-  $('#hmeta').innerHTML = `<span class="pill r">${m.quality}</span>${m.language ? `<span class="pill">${m.language}</span>` : ''}<span class="pill">${m.year}</span>`;
+  $('#hmeta').innerHTML = `<span class="pill r">${esc(m.quality)}</span>${m.language ? `<span class="pill">${esc(m.language)}</span>` : ''}<span class="pill">${esc(m.year)}</span>`;
   $('#ht').textContent = m.title;
-  $('#dots').innerHTML = HERO_IDS.map((_, k) => `<button class="${k === i ? 'on' : ''}" data-hero="${k}"></button>`).join('');
+  $('#dots').innerHTML = HERO_IDS.map((_, k) => `<button class="${k === i ? 'on' : ''}" data-hero="${k}" aria-label="Slide ${k + 1}"></button>`).join('');
 }
 function autoHero() { clearInterval(ht); ht = setInterval(() => setHero((hi + 1) % HERO_IDS.length), 7000); }
 
-const openM = m => { m.classList.add('open'); document.body.classList.add('lock'); };
+const openM = m => { if (!m) return; m.classList.add('open'); document.body.classList.add('lock'); };
 const closeM = m => {
+  if (!m) return;
   m.classList.remove('open');
   if (!$('.modal.open')) document.body.classList.remove('lock');
 };
 
 function openDetails(m) {
-  $('#dBody').innerHTML = `<div class="dg"><img src="${m.poster}" alt="${m.title}"><div>
-   <h2 style="font-size:1.6rem;margin-bottom:8px">${m.title}</h2>
+  $('#dBody').innerHTML = `<div class="dg"><img src="${esc(m.poster)}" alt="${esc(m.title)}"><div>
+   <h2 style="font-size:1.6rem;margin-bottom:8px">${esc(m.title)}</h2>
    <div class="meta">
-     <div><b>Category</b> ${m.category}</div>
-     ${m.language ? `<div><b>Language</b> ${m.language}</div>` : ''}
-     <div><b>Year</b> ${m.year}</div>
-     <div><b>Quality</b> ${m.quality}</div>
+     <div><b>Category</b> ${esc(m.category)}</div>
+     ${m.language ? `<div><b>Language</b> ${esc(m.language)}</div>` : ''}
+     <div><b>Year</b> ${esc(m.year)}</div>
+     <div><b>Quality</b> ${esc(m.quality)}</div>
    </div>
-   <button class="btn red block" style="margin-top:24px" data-act="dl" data-id="${m.id}">Watch / Download</button></div></div>`;
+   <button class="btn red block" style="margin-top:24px" data-act="dl" data-id="${esc(m.id)}">Watch / Download</button></div></div>`;
   openM($('#mDetails'));
 }
 
-/* Himanthara Episodes Grid (No Player) */
-function openHimanthara() {
-  $('#himGrid').innerHTML = Array.from({length: 16}, (_, i) => {
+// ✅ Himanthara HD Episode Picker (Pop Ad -> Telegram Bot Deep Link)
+function openHimantharaEps() {
+  $('#himGrid').innerHTML = Array.from({ length: HIM.epsHD }, (_, i) => {
     const ep = i + 1;
-    return `<button class="ep-btn" data-him-ep="${ep}">Ep ${pad(ep)}</button>`;
+    return `<button class="ep-btn" data-him-ep="${ep}">Ep ${pad(ep)} HD</button>`;
   }).join('');
-  openM($('#mEp'));
+  openM($('#mHim'));
 }
 
 $('#himGrid').addEventListener('click', e => {
   const btn = e.target.closest('[data-him-ep]'); if (!btn) return;
   const ep = parseInt(btn.dataset.himEp, 10);
-  closeM($('#mEp'));
-  const payload = `himanthara_ep${ep}_hd`;
-  openPopAd(() => { window.location.href = CFG.bot + encodeURIComponent(payload); });
+  if (Number.isNaN(ep) || ep < 1 || ep > HIM.epsHD) return;
+  closeM($('#mHim'));
+  openPopAd(() => {
+    window.location.href = `${CFG.botBaseUrl}himanthara_ep${ep}_hd`;
+  });
 });
 
+$('#himBotMenuBtn').onclick = () => {
+  closeM($('#mHim'));
+  openPopAd(() => {
+    window.location.href = CFG.botMenuUrl;
+  });
+};
+
+// ✅ The Remarried Empress Episode Picker
 function openEmpressEps() {
-  $('#empGrid').innerHTML = Array.from({length: 10}, (_, i) => `<button class="ep-btn" data-emp="${i+1}">Episode ${i+1}</button>`).join('');
+  $('#empGrid').innerHTML = Array.from({ length: 10 }, (_, i) => `<button class="ep-btn" data-emp="${i + 1}">Episode ${i + 1}</button>`).join('');
   openM($('#mEmp'));
 }
+
 $('#empGrid').addEventListener('click', e => {
   const btn = e.target.closest('[data-emp]'); if (!btn) return;
   const link = EMPRESS_LINKS[btn.dataset.emp];
-  if (link) { closeM($('#mEmp')); openPopAd(() => { window.location.href = link; }); }
+  if (link) {
+    closeM($('#mEmp'));
+    openPopAd(() => { window.location.href = link; });
+  }
 });
 
+// ✅ Himanthara click කළාම Pop Ad open වෙලා Episodes modal එක open වෙනවා
 function request(m) {
-  if (m.kind === 'himanthara_hd') {
-    // Himanthara Click ➔ Pop Ad ➔ Ep 1 Bot Deep Link
-    openPopAd(() => { window.location.href = CFG.bot + 'himanthara_ep1_hd'; });
-  } else if (m.kind === 'direct_link') {
-    openPopAd(() => { window.location.href = m.key; });
-  } else if (m.kind === 'empress_eps') {
-    openEmpressEps();
-  }
+  if (!m) return;
+  if (m.kind === 'himanthara_hd') openPopAd(() => openHimantharaEps());
+  else if (m.kind === 'direct_link') openPopAd(() => { window.location.href = m.key; });
+  else if (m.kind === 'empress_eps') openEmpressEps();
 }
 
 document.addEventListener('click', e => {
@@ -370,29 +447,45 @@ document.addEventListener('click', e => {
   const m = byId(id); if (!m) return;
   if (act.dataset.act === 'dl') {
     closeM($('#mDetails'));
-    // Himanthara නම් Ep grid එක පෙන්නන්න, නැත්නම් කෙලින්ම Pop Ad
-    if (m.kind === 'himanthara_hd') openHimanthara();
-    else request(m);
+    request(m);
+  } else {
+    // Himanthara card click කළාම Pop Ad එකත් fire වෙලා Episode picker එක open වෙනවා
+    if (m.kind === 'himanthara_hd') {
+      openPopAd(() => openHimantharaEps());
+    } else {
+      openDetails(m);
+    }
   }
 });
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') $$('.modal.open').forEach(closeM);
-  if (e.key === '/' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); $('#search').focus(); }
+  const tag = document.activeElement ? document.activeElement.tagName : '';
+  const editable = document.activeElement && document.activeElement.isContentEditable;
+  if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && !editable) {
+    e.preventDefault(); $('#search').focus();
+  }
 });
 
-$('#hdl').onclick = () => {
+$('#hdl').onclick = () => request(byId(HERO_IDS[hi]));
+$('#hinfo').onclick = () => {
   const m = byId(HERO_IDS[hi]);
-  if (m && m.kind === 'himanthara_hd') openHimanthara();
-  else request(m);
+  if (m && m.kind === 'himanthara_hd') openPopAd(() => openHimantharaEps());
+  else if (m) openDetails(m);
 };
-$('#hinfo').onclick = () => openDetails(byId(HERO_IDS[hi]));
 $('#search').oninput = e => { q = e.target.value; renderLib(); };
-$('#tg').onclick = () => $('#links').classList.toggle('open');
+$('#tg').onclick = () => {
+  const open = $('#links').classList.toggle('open');
+  $('#tg').setAttribute('aria-expanded', open ? 'true' : 'false');
+};
+$$('#links a').forEach(a => a.addEventListener('click', () => {
+  $('#links').classList.remove('open');
+  $('#tg').setAttribute('aria-expanded', 'false');
+}));
 window.addEventListener('scroll', () => $('#nav').classList.toggle('sc', scrollY > 40), { passive: true });
 
 $('#yr').textContent = new Date().getFullYear();
-renderRows(); renderChips(); renderLib(); setHero(0); autoHero(); startDemoGlobal();
+renderRows(); renderChips(); renderLib(); setHero(0); autoHero(); startLiveCount();
 })();
 </script>
 </body>
