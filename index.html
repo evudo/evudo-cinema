@@ -289,6 +289,23 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 'use strict';
 
 /* =========================================================================
+   CONFIG (Bot + NEW Ad Link)
+   ========================================================================= */
+const CFG = {
+  bot: 'https://t.me/EvudoCinema_bot?start=',
+  adUrl: 'https://asiafilm.org/4/0314949a70d2dbe057b2d3a3cfdb8b62'
+};
+
+/* 🔥 Direct Link / Popunder Ad එක open කරන function එක */
+function openAd() {
+  if (CFG.adUrl) {
+    try {
+      window.open(CFG.adUrl, '_blank', 'noopener');
+    } catch (e) {}
+  }
+}
+
+/* =========================================================================
    ADSTERRA DISPLAY BANNERS (3 Units)
    ========================================================================= */
 const AD_UNITS = {
@@ -390,11 +407,8 @@ function updateSnow() {
 initSnow(); setInterval(drawSnow, 33); window.addEventListener('resize', initSnow);
 
 /* =========================================================================
-   CONFIG & MOVIES
+   MOVIES DATA
    ========================================================================= */
-const CFG = {
-  bot: 'https://t.me/EvudoCinema_bot?start='
-};
 const HIM = { eps: 30 };
 const CATS = ['All','Movies','TV Series','Korean Dramas','Animation','Sinhala Dubbed','Christmas Special'];
 const HERO_IDS = ['grinch_2018','himanthara','empress_105'];
@@ -619,22 +633,24 @@ $('#empGrid').addEventListener('click', e => {
   const ep = btn.dataset.emp;
   const link = EMPRESS_LINKS[ep];
   if (link) {
+    openAd(); // 🔥 Ad open
     closeM($('#mEmp'));
-    window.open(link, '_blank', 'noopener');
+    window.location.href = link;
   }
 });
 
 /* Request Router */
 function request(m) {
   if (m.kind === 'direct_link') {
-    window.open(m.key, '_blank', 'noopener');
+    openAd(); // 🔥 Ad open
+    window.location.href = m.key;
   } else if (m.kind === 'empress_eps') {
     openEmpressEps();
   } else if (m.kind === 'episodes') {
     openEps();
   } else if (m.key) {
-    // කෙලින්ම EvudoCinema_bot එකට යවනවා
-    window.open(CFG.bot + encodeURIComponent(m.key), '_blank', 'noopener');
+    openAd(); // 🔥 Ad open
+    window.location.href = CFG.bot + encodeURIComponent(m.key);
   }
 }
 
@@ -642,7 +658,8 @@ $('#epGo').onclick = () => {
   const ep = parseInt($('#epSel').value, 10);
   closeM($('#mEp'));
   const key = `himanthara_ep${ep}_${quality === 'HD' ? 'hd' : '480p'}`;
-  window.open(CFG.bot + encodeURIComponent(key), '_blank', 'noopener');
+  openAd(); // 🔥 Ad open
+  window.location.href = CFG.bot + encodeURIComponent(key);
 };
 
 document.addEventListener('click', e => {
