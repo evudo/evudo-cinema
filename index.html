@@ -186,7 +186,7 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
   <button class="tg" id="tg" aria-label="Menu"><span></span><span></span><span></span></button>
   <nav class="nav-links" id="links">
    <a href="#movies">Movies</a><a href="#series">TV Series</a><a href="#library">Library</a>
-   <a href="https://t.me/evudocinema" target="_blank" rel="noopener" class="btn red sm">Join Telegram</a>
+   <a href="https://t.me/EvudoCinema_bot" target="_blank" rel="noopener" class="btn red sm">Bot එකට යන්න</a>
   </nav>
  </div>
 </header>
@@ -256,6 +256,7 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
   <div><h4>Browse</h4><ul><li><a href="#movies">Movies</a></li><li><a href="#series">TV Series</a></li><li><a href="#library">Korean Dramas</a></li></ul></div>
   <div><h4>Connect</h4><ul>
    <li><a href="https://t.me/evudocinema" target="_blank" rel="noopener">Telegram Channel</a></li>
+   <li><a href="https://t.me/EvudoCinema_bot" target="_blank" rel="noopener">Telegram Bot</a></li>
    <li><a href="https://www.facebook.com/share/1EErEP7xid/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook Page</a></li>
    <li><a href="https://www.tiktok.com/@evudo.co?_r=1&_t=ZS-9C7CWzyt4lx" target="_blank" rel="noopener">TikTok</a></li></ul></div>
  </div>
@@ -413,7 +414,7 @@ const EMPRESS_LINKS = {
 };
 
 const MOVIES = [
- /* 🎄 CHRISTMAS SPECIAL COLLECTION (Direct Channel Links) */
+ /* 🎄 CHRISTMAS SPECIAL COLLECTION */
  {id:'grinch_2018',title:'The Grinch (2018)',category:'Christmas Special',tags:['Christmas Special'],language:'Sinhala Dubbed',year:'2018',quality:'HD',
   poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/IMG_1884_95674673-8a1b-422a-a6ed-1a31fc154d26.avif',
   overview:'A grumpy Grinch plots to ruin Christmas for the village of Whoville. (Sinhala Dubbed)',
@@ -439,7 +440,7 @@ const MOVIES = [
   overview:'A simple act of kindness always sparks another, as a young postman and a reclusive toymaker form an unlikely friendship. (Sinhala Subtitles)',
   kind:'direct_link',key:'https://t.me/evudocinema/113'},
 
- /* 🎬 MOVIES (Via Bot) */
+ /* 🎬 MOVIES */
  {id:'movie_51',title:'Diary of a Wimpy Kid 01',category:'Movies',tags:['Movies','Sinhala Dubbed','Animation'],language:'Sinhala Dubbed',year:'2010',quality:'HD',
   poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/p7876903_p_v8_ar.jpg',
   overview:'Greg Heffley enters middle school, where he must navigate the challenges of fitting in while dealing with his older brother Rodrick.',kind:'single',key:'movie_51'},
@@ -632,6 +633,7 @@ function request(m) {
   } else if (m.kind === 'episodes') {
     openEps();
   } else if (m.key) {
+    // කෙලින්ම EvudoCinema_bot එකට යවනවා
     window.open(CFG.bot + encodeURIComponent(m.key), '_blank', 'noopener');
   }
 }
