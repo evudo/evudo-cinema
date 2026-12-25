@@ -9,6 +9,7 @@ if not BOT_TOKEN:
     raise SystemExit("BOT_TOKEN missing! Add it in GitHub Secrets.")
 
 CHANNEL_ID = -1003901198550
+WEB_URL = "https://evudo.github.io/evudo-cinema/"
 
 bot = telebot.TeleBot(BOT_TOKEN, threaded=False)
 
@@ -54,112 +55,38 @@ def handle_start(message):
     payload = message.text.split(" ")[1] if len(message.text.split(" ")) > 1 else None
 
     if payload:
+        # වෙබ් එකෙන් ?start=payload එක්ක එනකොට කෙලින්ම ෆයිල් එක යවනවා
         send_movie_file(message.chat.id, payload)
     else:
         markup = InlineKeyboardMarkup([
-            [InlineKeyboardButton("🎬 Sinhala Dubbed", callback_data="menu_sinhala")],
-            [InlineKeyboardButton("📺 K-Dramas", callback_data="menu_kdramas")],
-            [InlineKeyboardButton("🎭 Himanthara", callback_data="menu_himanthara")]
+            [InlineKeyboardButton("🌐 වෙබ් අඩවියට ගොස් Download කරන්න", url=WEB_URL)],
+            [InlineKeyboardButton("📢 Telegram Channel", url="https://t.me/evudocinema")]
         ])
         bot.send_message(
             message.chat.id,
-            "👋 ආයුබෝවන්! <b>EVUDO Cinema</b> වෙත සාදරයෙන් පිළිගනිමු.\n\n🔍 ඔයාට අවශ්‍ය චිත්‍රපටය පහත මෙනුවෙන් තෝරන්න.",
+            "👋 ආයුබෝවන්! <b>EVUDO Cinema</b> වෙත සාදරයෙන් පිළිගනිමු.\n\n"
+            "🎬 චිත්‍රපට සහ ටෙලි නාට්‍ය බාගත කිරීමට පහත බොත්තමෙන් අපේ වෙබ් අඩවියට යන්න.",
             reply_markup=markup,
             parse_mode='HTML'
         )
 
 @bot.callback_query_handler(func=lambda call: True)
 def handle_callbacks(call):
-    # 👇 මේක අනිවාර්යයි — නැත්නම් buttons හිර වෙනවා
     try:
         bot.answer_callback_query(call.id)
     except Exception:
         pass
 
-    data = call.data
     chat_id = call.message.chat.id
-    msg_id = call.message.message_id
-
-    if data == "back_start":
-        markup = InlineKeyboardMarkup([
-            [InlineKeyboardButton("🎬 Sinhala Dubbed", callback_data="menu_sinhala")],
-            [InlineKeyboardButton("📺 K-Dramas", callback_data="menu_kdramas")],
-            [InlineKeyboardButton("🎭 Himanthara", callback_data="menu_himanthara")]
-        ])
-        bot.edit_message_text(
-            "👋 ආයුබෝවන්! <b>EVUDO Cinema</b> වෙත සාදරයෙන් පිළිගනිමු.\n\n🔍 ඔයාට අවශ්‍ය චිත්‍රපටය පහත මෙනුවෙන් තෝරන්න.",
-            chat_id=chat_id, message_id=msg_id, reply_markup=markup, parse_mode='HTML'
-        )
-
-    elif data == "menu_sinhala":
-        markup = InlineKeyboardMarkup([
-            [InlineKeyboardButton("🎬 Wimpy Kid 01", callback_data="movie_51")],
-            [InlineKeyboardButton("🎬 Wimpy Kid 02", callback_data="movie_52")],
-            [InlineKeyboardButton("🎬 Wimpy Kid 03", callback_data="movie_53")],
-            [InlineKeyboardButton("🎬 Wimpy Kid 04", callback_data="movie_54")],
-            [InlineKeyboardButton("⬅️ Back", callback_data="back_start")]
-        ])
-        bot.edit_message_text("🎬 සිංහල හඩකැවූ චිත්‍රපට තෝරන්න:", chat_id=chat_id, message_id=msg_id, reply_markup=markup)
-
-    elif data == "menu_kdramas":
-        markup = InlineKeyboardMarkup([
-            [InlineKeyboardButton("🎬 The Remarried Empress", callback_data="empress_105")],
-            [InlineKeyboardButton("⬅️ Back", callback_data="back_start")]
-        ])
-        bot.edit_message_text("📺 කොරියන් ඩ්‍රාමා තෝරන්න:", chat_id=chat_id, message_id=msg_id, reply_markup=markup)
-
-    elif data == "menu_himanthara":
-        markup = InlineKeyboardMarkup([
-            [InlineKeyboardButton("📺 Episodes 1 - 10", callback_data="him_range_1")],
-            [InlineKeyboardButton("📺 Episodes 11 - 20", callback_data="him_range_2")],
-            [InlineKeyboardButton("📺 Episodes 21 - 30", callback_data="him_range_3")],
-            [InlineKeyboardButton("⬅️ Back", callback_data="back_start")]
-        ])
-        bot.edit_message_text("🎬 හිමන්තරා ඩ්‍රාමා එකේ කාණ්ඩය තෝරන්න:", chat_id=chat_id, message_id=msg_id, reply_markup=markup)
-
-    elif data.startswith("him_range_"):
-        range_num = int(data.split("_")[-1])
-        start_ep = (range_num - 1) * 10 + 1
-        end_ep = range_num * 10
-        keyboard = []
-        row = []
-        for i in range(start_ep, end_ep + 1):
-            row.append(InlineKeyboardButton(f"Ep {i}", callback_data=f"him_ep_{i}"))
-            if len(row) == 4:
-                keyboard.append(row)
-                row = []
-        if row:
-            keyboard.append(row)
-        keyboard.append([InlineKeyboardButton("⬅️ Back", callback_data="menu_himanthara")])
-        bot.edit_message_text(
-            f"Episodes {start_ep} - {end_ep} තෝරන්න:",
-            chat_id=chat_id, message_id=msg_id, reply_markup=InlineKeyboardMarkup(keyboard)
-        )
-
-    elif data.startswith("movie_") or data == "empress_105":
-        send_movie_file(chat_id, data)
-
-    elif data.startswith("him_ep_"):
-        ep = data.split("_")[-1]
-        markup = InlineKeyboardMarkup([
-            [InlineKeyboardButton("📥 Download 480p", callback_data=f"dl_480_him_ep_{ep}")],
-            [InlineKeyboardButton("🔥 Download HD", callback_data=f"dl_hd_him_ep_{ep}")],
-            [InlineKeyboardButton("⬅️ Back", callback_data="menu_himanthara")]
-        ])
-        bot.edit_message_text(
-            f"🎬 <b>Himanthara Episode {ep}</b>\n\nඔයාට අවශ්‍ය Quality එක තෝරන්න:",
-            chat_id=chat_id, message_id=msg_id, reply_markup=markup, parse_mode='HTML'
-        )
-
-    elif data.startswith("dl_480_") or data.startswith("dl_hd_"):
-        quality = data.split("_")[1]
-        original_data = data.replace(f"dl_{quality}_", "")
-        if original_data.startswith("him_ep_"):
-            ep = original_data.split("_")[-1]
-            payload = f"himanthara_ep{ep}_{'480p' if quality == '480' else 'hd'}"
-        else:
-            payload = original_data
-        send_movie_file(chat_id, payload)
+    markup = InlineKeyboardMarkup([
+        [InlineKeyboardButton("🌐 වෙබ් අඩවියට යන්න", url=WEB_URL)]
+    ])
+    bot.send_message(
+        chat_id,
+        "🎬 ෆිල්ම් එක බාගන්න කරුණාකර අපේ වෙබ් අඩවියට ගොස් Download බොත්තම ඔබන්න.",
+        reply_markup=markup,
+        parse_mode='HTML'
+    )
 
 def stop_bot(*args):
     print("Stopping bot...")
@@ -169,7 +96,7 @@ def stop_bot(*args):
 if __name__ == '__main__':
     print("Bot is running on GitHub Actions...")
     try:
-        bot.remove_webhook()  # 👈 පරණ webhook තියෙනවා නම් අයින් කරනවා (409 Conflict fix)
+        bot.remove_webhook()
     except Exception as e:
         print("remove_webhook error:", e)
     signal.signal(signal.SIGTERM, stop_bot)
