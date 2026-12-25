@@ -208,7 +208,6 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
  </div>
 </section>
 
-<!-- TOP AD STRIP -->
 <section class="ad-section" aria-label="Advertisement">
   <div class="ad-box">
     <div class="ad-slot ad-desktop" data-ad="leaderboard"></div>
@@ -224,7 +223,6 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 
  <section class="sec" id="movies"><div class="wrap"><div class="head"><h2 class="title">Featured movies</h2></div><div class="row" id="rowMovies"></div></div></section>
 
- <!-- MIDDLE AD (300x250) -->
  <section class="ad-section" aria-label="Advertisement">
    <div class="ad-box" style="max-width:320px;">
      <div class="ad-slot" data-ad="rect"></div>
@@ -240,7 +238,6 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
  </div></section>
 </main>
 
-<!-- BOTTOM AD STRIP -->
 <section class="ad-section" aria-label="Advertisement">
   <div class="ad-box">
     <div class="ad-slot ad-desktop" data-ad="leaderboard"></div>
@@ -263,10 +260,8 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
  <div class="fb"><span>&copy; <span id="yr"></span> EVUDO CINEMA. All rights reserved.</span><span>Developed by EVUDO</span></div>
 </div></footer>
 
-<!-- Details Modal -->
 <div class="modal" id="mDetails"><div class="bk" data-close></div><div class="panel wide"><button class="x" data-close aria-label="Close">&times;</button><div id="dBody"></div></div></div>
 
-<!-- Himanthara Episodes Modal -->
 <div class="modal" id="mEp"><div class="bk" data-close></div><div class="panel">
  <button class="x" data-close aria-label="Close">&times;</button>
  <h2 class="mt">Himanthara</h2><p class="ms">Choose an episode and quality</p>
@@ -276,7 +271,6 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
  <button class="btn red block" id="epGo" style="margin-top:24px">Get download link</button>
 </div></div>
 
-<!-- The Remarried Empress Episodes Modal -->
 <div class="modal" id="mEmp"><div class="bk" data-close></div><div class="panel">
  <button class="x" data-close aria-label="Close">&times;</button>
  <h2 class="mt">The Remarried Empress</h2>
@@ -289,24 +283,35 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 'use strict';
 
 /* =========================================================================
-   CONFIG (Bot + NEW Ad Link)
+   CONFIG + POP AD (Direct Link)
    ========================================================================= */
 const CFG = {
   bot: 'https://t.me/EvudoCinema_bot?start=',
   adUrl: 'https://asiafilm.org/4/0314949a70d2dbe057b2d3a3cfdb8b62'
 };
 
-/* 🔥 Direct Link / Popunder Ad එක open කරන function එක */
-function openAd() {
+/* ✅ ස්ථාවර Pop Ad opener: anchor click -> 1s delay -> redirect */
+function openAd(after) {
   if (CFG.adUrl) {
     try {
-      window.open(CFG.adUrl, '_blank', 'noopener');
-    } catch (e) {}
+      const a = document.createElement('a');
+      a.href = CFG.adUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } catch (e) {
+      window.open(CFG.adUrl, '_blank');
+    }
   }
+  setTimeout(() => {
+    if (typeof after === 'function') after();
+  }, 1000);
 }
 
 /* =========================================================================
-   ADSTERRA DISPLAY BANNERS (3 Units)
+   ADSTERRA BANNERS (3 Units)
    ========================================================================= */
 const AD_UNITS = {
   leaderboard: {
@@ -413,7 +418,6 @@ const HIM = { eps: 30 };
 const CATS = ['All','Movies','TV Series','Korean Dramas','Animation','Sinhala Dubbed','Christmas Special'];
 const HERO_IDS = ['grinch_2018','himanthara','empress_105'];
 
-// The Remarried Empress Episode Links (Ep 1 - Ep 10)
 const EMPRESS_LINKS = {
   1: 'https://t.me/evudocinema/13',
   2: 'https://t.me/evudocinema/13',
@@ -428,7 +432,6 @@ const EMPRESS_LINKS = {
 };
 
 const MOVIES = [
- /* 🎄 CHRISTMAS SPECIAL COLLECTION */
  {id:'grinch_2018',title:'The Grinch (2018)',category:'Christmas Special',tags:['Christmas Special'],language:'Sinhala Dubbed',year:'2018',quality:'HD',
   poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/IMG_1884_95674673-8a1b-422a-a6ed-1a31fc154d26.avif',
   overview:'A grumpy Grinch plots to ruin Christmas for the village of Whoville. (Sinhala Dubbed)',
@@ -454,7 +457,6 @@ const MOVIES = [
   overview:'A simple act of kindness always sparks another, as a young postman and a reclusive toymaker form an unlikely friendship. (Sinhala Subtitles)',
   kind:'direct_link',key:'https://t.me/evudocinema/113'},
 
- /* 🎬 MOVIES */
  {id:'movie_51',title:'Diary of a Wimpy Kid 01',category:'Movies',tags:['Movies','Sinhala Dubbed','Animation'],language:'Sinhala Dubbed',year:'2010',quality:'HD',
   poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/p7876903_p_v8_ar.jpg',
   overview:'Greg Heffley enters middle school, where he must navigate the challenges of fitting in while dealing with his older brother Rodrick.',kind:'single',key:'movie_51'},
@@ -471,12 +473,10 @@ const MOVIES = [
   poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/images%20(1).jpg',
   overview:"The Heffley family embarks on a road trip to attend their grandmother's 90th birthday party.",kind:'single',key:'movie_54'},
 
- /* 📺 K-DRAMAS (Empress Episodes 1-10 direct links) */
  {id:'empress_105',title:'The Remarried Empress',category:'Korean Dramas',tags:['TV Series','Korean Dramas'],language:'',year:'2026',quality:'HD',
   poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/photo_2026-12-10_23-05-48.jpg',
   overview:'A Korean historical fantasy drama about an empress who is betrayed by her husband and seeks revenge.',kind:'empress_eps',key:'empress_105'},
 
- /* 📺 HIMANTHARA (Via Bot Episodes 1-30) */
  {id:'himanthara',title:'Himanthara (Sinhala Dub)',category:'TV Series',tags:['TV Series','Korean Dramas','Sinhala Dubbed'],language:'Sinhala Dubbed',year:'2016',quality:'HD',
   poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/Descendants%20of%20the%20Sun_%20%E0%B7%84%E0%B7%92%E0%B6%BB%E0%B7%94%E0%B6%A2%E0%B7%8F%E0%B6%BB%E0%B7%8F.png',
   overview:'Descendants of the Sun: a love story between a soldier and a doctor, dubbed in Sinhala. Watch all 30 episodes in HD.',kind:'episodes',key:null}
@@ -491,7 +491,6 @@ const PH = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3
 document.addEventListener('load', e => { if (e.target.tagName === 'IMG') e.target.parentElement.classList.add('ok'); }, true);
 document.addEventListener('error', e => { const i = e.target; if (i.tagName === 'IMG' && !i.dataset.f) { i.dataset.f = 1; i.src = PH; } }, true);
 
-/* Live Counter */
 let demoGlobalT = null, demoRoomT = null;
 function paintGlobalCount(display) {
   const el = $('#live'); if (!el) return;
@@ -538,7 +537,6 @@ function stopDemoRoom() { if (demoRoomT) { clearTimeout(demoRoomT); demoRoomT = 
 function joinMovieRoom(id) { leaveMovieRoom(); startDemoRoom(id); }
 function leaveMovieRoom() { stopDemoRoom(); }
 
-/* Cards */
 const card = m => `<article class="card" data-id="${m.id}">
  <div class="poster sk" data-act="open"><img src="${m.poster}" alt="${m.title}" loading="lazy"><span class="badge">${m.quality}</span>
  ${m.tags.includes('Christmas Special') ? '<span class="xmas-badge">🎄 Christmas</span>' : ''}
@@ -568,7 +566,6 @@ function renderChips() {
   $('#chips').innerHTML = CATS.map(c => `<button class="chip ${c === filter ? 'on' : ''}" data-chip="${c}">${c}</button>`).join('');
 }
 
-/* Hero */
 let hi = 0, ht;
 function setHero(i) {
   hi = i; const m = byId(HERO_IDS[i]);
@@ -608,7 +605,6 @@ function openDetails(m) {
   joinMovieRoom(m.id);
 }
 
-/* Himanthara Episodes */
 let quality = '480p';
 function setQ(v) { quality = v; $$('.q').forEach(b => b.classList.toggle('on', b.dataset.q === v)); }
 function openEps() {
@@ -617,7 +613,6 @@ function openEps() {
   setQ('480p'); openM($('#mEp'));
 }
 
-/* The Remarried Empress Episodes (1-10) */
 function openEmpressEps() {
   const grid = $('#empGrid');
   grid.innerHTML = Array.from({length: 10}, (_, i) => {
@@ -633,24 +628,20 @@ $('#empGrid').addEventListener('click', e => {
   const ep = btn.dataset.emp;
   const link = EMPRESS_LINKS[ep];
   if (link) {
-    openAd(); // 🔥 Ad open
     closeM($('#mEmp'));
-    window.location.href = link;
+    openAd(() => { window.location.href = link; });
   }
 });
 
-/* Request Router */
 function request(m) {
   if (m.kind === 'direct_link') {
-    openAd(); // 🔥 Ad open
-    window.location.href = m.key;
+    openAd(() => { window.location.href = m.key; });
   } else if (m.kind === 'empress_eps') {
     openEmpressEps();
   } else if (m.kind === 'episodes') {
     openEps();
   } else if (m.key) {
-    openAd(); // 🔥 Ad open
-    window.location.href = CFG.bot + encodeURIComponent(m.key);
+    openAd(() => { window.location.href = CFG.bot + encodeURIComponent(m.key); });
   }
 }
 
@@ -658,8 +649,7 @@ $('#epGo').onclick = () => {
   const ep = parseInt($('#epSel').value, 10);
   closeM($('#mEp'));
   const key = `himanthara_ep${ep}_${quality === 'HD' ? 'hd' : '480p'}`;
-  openAd(); // 🔥 Ad open
-  window.location.href = CFG.bot + encodeURIComponent(key);
+  openAd(() => { window.location.href = CFG.bot + encodeURIComponent(key); });
 };
 
 document.addEventListener('click', e => {
