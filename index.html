@@ -96,6 +96,7 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 @keyframes sh{to{background-position:-200% 0}}
 .badge{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2);font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:99px}
 .xmas-badge{position:absolute;top:10px;right:10px;background:linear-gradient(135deg,#064e3b,#16a34a);color:#fff;font-size:.65rem;font-weight:800;padding:3px 8px;border-radius:99px;z-index:2;border:1px solid #4ade80;box-shadow:0 4px 12px rgba(22,163,74,.5)}
+.pin-badge{position:absolute;bottom:10px;left:10px;background:linear-gradient(135deg,#b45309,#f59e0b);color:#fff;font-size:.65rem;font-weight:800;padding:3px 8px;border-radius:99px;z-index:2;border:1px solid #fbbf24;box-shadow:0 4px 12px rgba(245,158,11,.5)}
 
 .ov{position:absolute;inset:auto 0 0 0;padding:40px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.92));opacity:0;transform:translateY(10px);transition:all .3s}
 .card:hover .ov,.card:focus-within .ov{opacity:1;transform:none}
@@ -185,7 +186,7 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
   <div class="live" id="live"><span class="dot"></span><b>Connecting…</b></div>
   <button class="tg" id="tg" aria-label="Menu"><span></span><span></span><span></span></button>
   <nav class="nav-links" id="links">
-   <a href="#movies">Movies</a><a href="#series">TV Series</a><a href="#library">Library</a>
+   <a href="#pinned">Pinned</a><a href="#movies">Movies</a><a href="#series">TV Series</a><a href="#library">Library</a>
    <a href="https://t.me/EvudoCinema_bot" target="_blank" rel="noopener" class="btn red sm">Bot එකට යන්න</a>
   </nav>
  </div>
@@ -216,6 +217,13 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 </section>
 
 <main>
+ <!-- 📌 ALL-TIME PINNED SECTION (Himanthara always top) -->
+ <section class="sec" id="pinned"><div class="wrap">
+   <div class="head"><h2 class="title">📌 All-Time Pinned</h2></div>
+   <div class="row" id="rowPinned"></div>
+ </div></section>
+
+ <!-- 🎄 Christmas Special Section -->
  <section class="sec" id="christmas"><div class="wrap">
    <div class="head"><h2 class="title">🎄 Christmas Special</h2></div>
    <div class="row" id="rowChristmas"></div>
@@ -223,6 +231,7 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 
  <section class="sec" id="movies"><div class="wrap"><div class="head"><h2 class="title">Featured movies</h2></div><div class="row" id="rowMovies"></div></div></section>
 
+ <!-- MIDDLE AD (300x250) -->
  <section class="ad-section" aria-label="Advertisement">
    <div class="ad-box" style="max-width:320px;">
      <div class="ad-slot" data-ad="rect"></div>
@@ -238,6 +247,7 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
  </div></section>
 </main>
 
+<!-- BOTTOM AD STRIP -->
 <section class="ad-section" aria-label="Advertisement">
   <div class="ad-box">
     <div class="ad-slot ad-desktop" data-ad="leaderboard"></div>
@@ -250,7 +260,7 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
   <div>
     <img src="https://raw.githubusercontent.com/evudo/evudo-cinema/main/photo_2026-12-10_23-06-00.jpg" alt="EVUDO" style="height: 45px; margin-bottom: 12px; border-radius: 4px;">
   </div>
-  <div><h4>Browse</h4><ul><li><a href="#movies">Movies</a></li><li><a href="#series">TV Series</a></li><li><a href="#library">Korean Dramas</a></li></ul></div>
+  <div><h4>Browse</h4><ul><li><a href="#pinned">Pinned</a></li><li><a href="#movies">Movies</a></li><li><a href="#series">TV Series</a></li><li><a href="#library">Korean Dramas</a></li></ul></div>
   <div><h4>Connect</h4><ul>
    <li><a href="https://t.me/evudocinema" target="_blank" rel="noopener">Telegram Channel</a></li>
    <li><a href="https://t.me/EvudoCinema_bot" target="_blank" rel="noopener">Telegram Bot</a></li>
@@ -260,17 +270,20 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
  <div class="fb"><span>&copy; <span id="yr"></span> EVUDO CINEMA. All rights reserved.</span><span>Developed by EVUDO</span></div>
 </div></footer>
 
+<!-- Details Modal -->
 <div class="modal" id="mDetails"><div class="bk" data-close></div><div class="panel wide"><button class="x" data-close aria-label="Close">&times;</button><div id="dBody"></div></div></div>
 
+<!-- Himanthara Episodes Modal -->
 <div class="modal" id="mEp"><div class="bk" data-close></div><div class="panel">
  <button class="x" data-close aria-label="Close">&times;</button>
- <h2 class="mt">Himanthara</h2><p class="ms">Choose an episode and quality</p>
+ <h2 class="mt">Himanthara</h2><p class="ms">Choose an episode and quality (HD: Ep 1–16 | 480p: Ep 1–30)</p>
  <label class="lab" for="epSel">Episode</label><select class="select" id="epSel"></select>
  <label class="lab">Quality</label>
- <div class="qr"><button class="q on" data-q="480p">480p</button><button class="q" data-q="HD">HD</button></div>
+ <div class="qr"><button class="q on" data-q="480p">480p</button><button class="q" data-q="HD">HD (1–16)</button></div>
  <button class="btn red block" id="epGo" style="margin-top:24px">Get download link</button>
 </div></div>
 
+<!-- The Remarried Empress Episodes Modal -->
 <div class="modal" id="mEmp"><div class="bk" data-close></div><div class="panel">
  <button class="x" data-close aria-label="Close">&times;</button>
  <h2 class="mt">The Remarried Empress</h2>
@@ -283,14 +296,13 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 'use strict';
 
 /* =========================================================================
-   CONFIG + POP AD (Direct Link)
+   CONFIG + POP AD
    ========================================================================= */
 const CFG = {
   bot: 'https://t.me/EvudoCinema_bot?start=',
   adUrl: 'https://asiafilm.org/4/0314949a70d2dbe057b2d3a3cfdb8b62'
 };
 
-/* ✅ ස්ථාවර Pop Ad opener: anchor click -> 1s delay -> redirect */
 function openAd(after) {
   if (CFG.adUrl) {
     try {
@@ -414,9 +426,9 @@ initSnow(); setInterval(drawSnow, 33); window.addEventListener('resize', initSno
 /* =========================================================================
    MOVIES DATA
    ========================================================================= */
-const HIM = { eps: 30 };
+const HIM = { eps480: 30, epsHD: 16 };  // 👈 HD up to Ep 16, 480p up to Ep 30
 const CATS = ['All','Movies','TV Series','Korean Dramas','Animation','Sinhala Dubbed','Christmas Special'];
-const HERO_IDS = ['grinch_2018','himanthara','empress_105'];
+const HERO_IDS = ['himanthara','grinch_2018','empress_105']; // 👈 Himanthara first hero
 
 const EMPRESS_LINKS = {
   1: 'https://t.me/evudocinema/13',
@@ -432,6 +444,12 @@ const EMPRESS_LINKS = {
 };
 
 const MOVIES = [
+ /* 📌 PINNED: Himanthara always on top */
+ {id:'himanthara',pinned:true,title:'Himanthara (Sinhala Dub)',category:'TV Series',tags:['TV Series','Korean Dramas','Sinhala Dubbed'],language:'Sinhala Dubbed',year:'2016',quality:'HD',
+  poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/Descendants%20of%20the%20Sun_%20%E0%B7%84%E0%B7%92%E0%B6%BB%E0%B7%94%E0%B6%A2%E0%B7%8F%E0%B6%BB%E0%B7%8F.png',
+  overview:'Descendants of the Sun: a love story between a soldier and a doctor, dubbed in Sinhala. 480p Ep 1–30 සහ HD Ep 1–16.',kind:'episodes',key:null},
+
+ /* 🎄 CHRISTMAS SPECIAL COLLECTION */
  {id:'grinch_2018',title:'The Grinch (2018)',category:'Christmas Special',tags:['Christmas Special'],language:'Sinhala Dubbed',year:'2018',quality:'HD',
   poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/IMG_1884_95674673-8a1b-422a-a6ed-1a31fc154d26.avif',
   overview:'A grumpy Grinch plots to ruin Christmas for the village of Whoville. (Sinhala Dubbed)',
@@ -457,6 +475,7 @@ const MOVIES = [
   overview:'A simple act of kindness always sparks another, as a young postman and a reclusive toymaker form an unlikely friendship. (Sinhala Subtitles)',
   kind:'direct_link',key:'https://t.me/evudocinema/113'},
 
+ /* 🎬 MOVIES */
  {id:'movie_51',title:'Diary of a Wimpy Kid 01',category:'Movies',tags:['Movies','Sinhala Dubbed','Animation'],language:'Sinhala Dubbed',year:'2010',quality:'HD',
   poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/p7876903_p_v8_ar.jpg',
   overview:'Greg Heffley enters middle school, where he must navigate the challenges of fitting in while dealing with his older brother Rodrick.',kind:'single',key:'movie_51'},
@@ -473,13 +492,10 @@ const MOVIES = [
   poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/images%20(1).jpg',
   overview:"The Heffley family embarks on a road trip to attend their grandmother's 90th birthday party.",kind:'single',key:'movie_54'},
 
+ /* 📺 K-DRAMAS (Empress Episodes 1-10 direct links) */
  {id:'empress_105',title:'The Remarried Empress',category:'Korean Dramas',tags:['TV Series','Korean Dramas'],language:'',year:'2026',quality:'HD',
   poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/photo_2026-12-10_23-05-48.jpg',
-  overview:'A Korean historical fantasy drama about an empress who is betrayed by her husband and seeks revenge.',kind:'empress_eps',key:'empress_105'},
-
- {id:'himanthara',title:'Himanthara (Sinhala Dub)',category:'TV Series',tags:['TV Series','Korean Dramas','Sinhala Dubbed'],language:'Sinhala Dubbed',year:'2016',quality:'HD',
-  poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/Descendants%20of%20the%20Sun_%20%E0%B7%84%E0%B7%92%E0%B6%BB%E0%B7%94%E0%B6%A2%E0%B7%8F%E0%B6%BB%E0%B7%8F.png',
-  overview:'Descendants of the Sun: a love story between a soldier and a doctor, dubbed in Sinhala. Watch all 30 episodes in HD.',kind:'episodes',key:null}
+  overview:'A Korean historical fantasy drama about an empress who is betrayed by her husband and seeks revenge.',kind:'empress_eps',key:'empress_105'}
 ];
 
 const $ = (s, r) => (r || document).querySelector(s);
@@ -540,13 +556,16 @@ function leaveMovieRoom() { stopDemoRoom(); }
 const card = m => `<article class="card" data-id="${m.id}">
  <div class="poster sk" data-act="open"><img src="${m.poster}" alt="${m.title}" loading="lazy"><span class="badge">${m.quality}</span>
  ${m.tags.includes('Christmas Special') ? '<span class="xmas-badge">🎄 Christmas</span>' : ''}
+ ${m.pinned ? '<span class="pin-badge">📌 PINNED</span>' : ''}
  <div class="ov"><button class="btn red sm block" data-act="dl">Download</button></div></div>
  <h3 data-act="open">${m.title}</h3><p><span>${m.year}</span>${m.language ? `<span>${m.language}</span>` : ''}</p></article>`;
 
 function renderRows() {
+  const pinned = MOVIES.filter(m => m.pinned);
   const xmasMovies = MOVIES.filter(m => m.tags.includes('Christmas Special'));
   const movies = MOVIES.filter(m => m.tags.includes('Movies') && !m.tags.includes('Christmas Special'));
   const series = MOVIES.filter(m => m.tags.includes('TV Series'));
+  $('#rowPinned').innerHTML = pinned.map(card).join('');
   $('#rowChristmas').innerHTML = xmasMovies.map(card).join('');
   $('#rowMovies').innerHTML = movies.map(card).join('');
   $('#rowSeries').innerHTML = series.map(card).join('');
@@ -571,7 +590,7 @@ function setHero(i) {
   hi = i; const m = byId(HERO_IDS[i]);
   $('#hbg').style.backgroundImage = `url("${m.poster}")`;
   const p = $('#hposter'); p.classList.remove('ok'); $('#himg').src = m.poster; $('#himg').alt = m.title;
-  $('#hmeta').innerHTML = `<span class="pill r">${m.quality}</span>${m.language ? `<span class="pill">${m.language}</span>` : ''}<span class="pill">${m.year}</span>`;
+  $('#hmeta').innerHTML = `<span class="pill r">${m.quality}</span>${m.language ? `<span class="pill">${m.language}</span>` : ''}<span class="pill">${m.year}</span>${m.pinned ? '<span class="pill">📌 Pinned</span>' : ''}`;
   $('#ht').textContent = m.title; $('#hp').textContent = m.overview;
   $('#dots').innerHTML = HERO_IDS.map((_, k) => `<button class="${k === i ? 'on' : ''}" data-hero="${k}" aria-label="Slide ${k + 1}"></button>`).join('');
   const c = $('#hcopy'); c.style.animation = 'none'; void c.offsetWidth; c.style.animation = '';
@@ -605,12 +624,23 @@ function openDetails(m) {
   joinMovieRoom(m.id);
 }
 
+/* 🎬 Himanthara Episodes (HD 1-16, 480p 1-30) */
 let quality = '480p';
-function setQ(v) { quality = v; $$('.q').forEach(b => b.classList.toggle('on', b.dataset.q === v)); }
-function openEps() {
+function fillEpisodes(q) {
+  const count = (q === 'HD') ? HIM.epsHD : HIM.eps480;
   const s = $('#epSel');
-  if (s.options.length !== HIM.eps) s.innerHTML = Array.from({length: HIM.eps}, (_, i) => `<option value="${i + 1}">Episode ${pad(i + 1)}</option>`).join('');
-  setQ('480p'); openM($('#mEp'));
+  s.innerHTML = Array.from({length: count}, (_, i) => `<option value="${i + 1}">Episode ${pad(i + 1)}</option>`).join('');
+  if (q === 'HD') s.value = String(Math.min(HIM.epsHD, 16)); // default Ep 16 or max
+  else s.value = '1';
+}
+function setQ(v) {
+  quality = v;
+  $$('.q').forEach(b => b.classList.toggle('on', b.dataset.q === v));
+  fillEpisodes(v);
+}
+function openEps() {
+  setQ('480p');
+  openM($('#mEp'));
 }
 
 function openEmpressEps() {
