@@ -10,6 +10,7 @@ if not BOT_TOKEN:
 
 CHANNEL_ID = -1003901198550
 WEB_URL = "https://evudo.github.io/evudo-cinema/"
+BOT_URL = "https://t.me/EvudoCinema_bot"
 
 bot = telebot.TeleBot(BOT_TOKEN, threaded=False)
 
