@@ -26,7 +26,7 @@ body.lock{overflow:hidden}
 .bg-slide.active{opacity:1}
 .bg-overlay{position:fixed;inset:0;z-index:-9;pointer-events:none;background:linear-gradient(to bottom,rgba(7,6,10,.7) 0%,rgba(7,6,10,.9) 50%,rgba(7,6,10,1) 100%)}
 
-/* Snow Canvas */
+/* Snow */
 #snow-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:90;opacity:.5}
 
 img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
@@ -147,6 +147,9 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 .select{width:100%;padding:14px;background:var(--bg);border:1px solid var(--bd);color:#fff;border-radius:10px;font:inherit}
 .qr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .q{padding:14px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;font-weight:600;transition:all .2s}.q.on{background:#fff;color:#000;border-color:#fff}
+.ep-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.ep-btn{padding:12px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;font-weight:600;text-align:center;transition:all .2s}
+.ep-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
 .wpill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);padding:4px 11px;border-radius:99px;font-size:.72rem;font-weight:700;border:1px solid var(--bd);vertical-align:middle;margin-left:10px;font-family:var(--fb);letter-spacing:0}
 .wpill .dot{width:6px;height:6px}
 
@@ -205,7 +208,7 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
  </div>
 </section>
 
-<!-- TOP AD STRIP (Adsterra Banner) -->
+<!-- TOP AD STRIP -->
 <section class="ad-section" aria-label="Advertisement">
   <div class="ad-box">
     <div class="ad-slot ad-desktop" data-ad="leaderboard"></div>
@@ -221,7 +224,7 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 
  <section class="sec" id="movies"><div class="wrap"><div class="head"><h2 class="title">Featured movies</h2></div><div class="row" id="rowMovies"></div></div></section>
 
- <!-- MIDDLE AD (300x250 Adsterra Banner) -->
+ <!-- MIDDLE AD (300x250) -->
  <section class="ad-section" aria-label="Advertisement">
    <div class="ad-box" style="max-width:320px;">
      <div class="ad-slot" data-ad="rect"></div>
@@ -237,7 +240,7 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
  </div></section>
 </main>
 
-<!-- BOTTOM AD STRIP (Adsterra Banner) -->
+<!-- BOTTOM AD STRIP -->
 <section class="ad-section" aria-label="Advertisement">
   <div class="ad-box">
     <div class="ad-slot ad-desktop" data-ad="leaderboard"></div>
@@ -262,7 +265,7 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
 <!-- Details Modal -->
 <div class="modal" id="mDetails"><div class="bk" data-close></div><div class="panel wide"><button class="x" data-close aria-label="Close">&times;</button><div id="dBody"></div></div></div>
 
-<!-- Episode Modal (Himanthara) -->
+<!-- Himanthara Episodes Modal -->
 <div class="modal" id="mEp"><div class="bk" data-close></div><div class="panel">
  <button class="x" data-close aria-label="Close">&times;</button>
  <h2 class="mt">Himanthara</h2><p class="ms">Choose an episode and quality</p>
@@ -272,12 +275,20 @@ h1,h2,h3{font-family:var(--fd);margin:0;letter-spacing:-.02em}
  <button class="btn red block" id="epGo" style="margin-top:24px">Get download link</button>
 </div></div>
 
+<!-- The Remarried Empress Episodes Modal -->
+<div class="modal" id="mEmp"><div class="bk" data-close></div><div class="panel">
+ <button class="x" data-close aria-label="Close">&times;</button>
+ <h2 class="mt">The Remarried Empress</h2>
+ <p class="ms">Episode එකක් තෝරන්න (Ep 1 - Ep 10)</p>
+ <div class="ep-grid" id="empGrid"></div>
+</div></div>
+
 <script>
 (() => {
 'use strict';
 
 /* =========================================================================
-   ADSTERRA DISPLAY BANNERS ONLY (3 Units - No Monetag)
+   ADSTERRA DISPLAY BANNERS (3 Units)
    ========================================================================= */
 const AD_UNITS = {
   leaderboard: {
@@ -337,7 +348,7 @@ document.querySelectorAll('[data-ad]').forEach(el => {
 });
 
 /* =========================================================================
-   BACKGROUND SLIDESHOW & SNOWFALL
+   BACKGROUND SLIDESHOW & SNOW
    ========================================================================= */
 const slides = document.querySelectorAll('.bg-slide');
 let currentSlide = 0;
@@ -378,14 +389,28 @@ function updateSnow() {
 initSnow(); setInterval(drawSnow, 33); window.addEventListener('resize', initSnow);
 
 /* =========================================================================
-   EVUDO APP CONFIG & DATABASE
+   CONFIG & MOVIES
    ========================================================================= */
 const CFG = {
-  bot: 'https://t.me/Evudosreachbot?start='
+  bot: 'https://t.me/EvudoCinema_bot?start='
 };
 const HIM = { eps: 30 };
 const CATS = ['All','Movies','TV Series','Korean Dramas','Animation','Sinhala Dubbed','Christmas Special'];
 const HERO_IDS = ['grinch_2018','himanthara','empress_105'];
+
+// The Remarried Empress Episode Links (Ep 1 - Ep 10)
+const EMPRESS_LINKS = {
+  1: 'https://t.me/evudocinema/13',
+  2: 'https://t.me/evudocinema/13',
+  3: 'https://t.me/evudocinema/13',
+  4: 'https://t.me/evudocinema/13',
+  5: 'https://t.me/evudocinema/36',
+  6: 'https://t.me/evudocinema/39',
+  7: 'https://t.me/evudocinema/42',
+  8: 'https://t.me/evudocinema/45',
+  9: 'https://t.me/evudocinema/59',
+  10: 'https://t.me/evudocinema/64'
+};
 
 const MOVIES = [
  /* 🎄 CHRISTMAS SPECIAL COLLECTION (Direct Channel Links) */
@@ -414,7 +439,7 @@ const MOVIES = [
   overview:'A simple act of kindness always sparks another, as a young postman and a reclusive toymaker form an unlikely friendship. (Sinhala Subtitles)',
   kind:'direct_link',key:'https://t.me/evudocinema/113'},
 
- /* 🎬 OTHER MOVIES & SERIES (Direct Bot Links - No Timer) */
+ /* 🎬 MOVIES (Via Bot) */
  {id:'movie_51',title:'Diary of a Wimpy Kid 01',category:'Movies',tags:['Movies','Sinhala Dubbed','Animation'],language:'Sinhala Dubbed',year:'2010',quality:'HD',
   poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/p7876903_p_v8_ar.jpg',
   overview:'Greg Heffley enters middle school, where he must navigate the challenges of fitting in while dealing with his older brother Rodrick.',kind:'single',key:'movie_51'},
@@ -431,10 +456,12 @@ const MOVIES = [
   poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/images%20(1).jpg',
   overview:"The Heffley family embarks on a road trip to attend their grandmother's 90th birthday party.",kind:'single',key:'movie_54'},
 
+ /* 📺 K-DRAMAS (Empress Episodes 1-10 direct links) */
  {id:'empress_105',title:'The Remarried Empress',category:'Korean Dramas',tags:['TV Series','Korean Dramas'],language:'',year:'2026',quality:'HD',
   poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/photo_2026-12-10_23-05-48.jpg',
-  overview:'A Korean historical fantasy drama about an empress who is betrayed by her husband and seeks revenge.',kind:'single',season:'01',episode:'01',key:'empress_105'},
+  overview:'A Korean historical fantasy drama about an empress who is betrayed by her husband and seeks revenge.',kind:'empress_eps',key:'empress_105'},
 
+ /* 📺 HIMANTHARA (Via Bot Episodes 1-30) */
  {id:'himanthara',title:'Himanthara (Sinhala Dub)',category:'TV Series',tags:['TV Series','Korean Dramas','Sinhala Dubbed'],language:'Sinhala Dubbed',year:'2016',quality:'HD',
   poster:'https://raw.githubusercontent.com/evudo/evudo-cinema/main/Descendants%20of%20the%20Sun_%20%E0%B7%84%E0%B7%92%E0%B6%BB%E0%B7%94%E0%B6%A2%E0%B7%8F%E0%B6%BB%E0%B7%8F.png',
   overview:'Descendants of the Sun: a love story between a soldier and a doctor, dubbed in Sinhala. Watch all 30 episodes in HD.',kind:'episodes',key:null}
@@ -449,7 +476,7 @@ const PH = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3
 document.addEventListener('load', e => { if (e.target.tagName === 'IMG') e.target.parentElement.classList.add('ok'); }, true);
 document.addEventListener('error', e => { const i = e.target; if (i.tagName === 'IMG' && !i.dataset.f) { i.dataset.f = 1; i.src = PH; } }, true);
 
-/* Live Watching Counter (Demo) */
+/* Live Counter */
 let demoGlobalT = null, demoRoomT = null;
 function paintGlobalCount(display) {
   const el = $('#live'); if (!el) return;
@@ -495,9 +522,8 @@ function startDemoRoom(id) {
 function stopDemoRoom() { if (demoRoomT) { clearTimeout(demoRoomT); demoRoomT = null; } }
 function joinMovieRoom(id) { leaveMovieRoom(); startDemoRoom(id); }
 function leaveMovieRoom() { stopDemoRoom(); }
-function initFirebase() { startDemoGlobal(); }
 
-/* Card & Rendering */
+/* Cards */
 const card = m => `<article class="card" data-id="${m.id}">
  <div class="poster sk" data-act="open"><img src="${m.poster}" alt="${m.title}" loading="lazy"><span class="badge">${m.quality}</span>
  ${m.tags.includes('Christmas Special') ? '<span class="xmas-badge">🎄 Christmas</span>' : ''}
@@ -567,7 +593,7 @@ function openDetails(m) {
   joinMovieRoom(m.id);
 }
 
-/* Episodes */
+/* Himanthara Episodes */
 let quality = '480p';
 function setQ(v) { quality = v; $$('.q').forEach(b => b.classList.toggle('on', b.dataset.q === v)); }
 function openEps() {
@@ -576,13 +602,36 @@ function openEps() {
   setQ('480p'); openM($('#mEp'));
 }
 
-/* 🚀 INSTANT TELEGRAM REDIRECT (NO 15s TIMER, NO POPUP AD) */
+/* The Remarried Empress Episodes (1-10) */
+function openEmpressEps() {
+  const grid = $('#empGrid');
+  grid.innerHTML = Array.from({length: 10}, (_, i) => {
+    const ep = i + 1;
+    return `<button class="ep-btn" data-emp="${ep}">Episode ${ep}</button>`;
+  }).join('');
+  openM($('#mEmp'));
+}
+
+$('#empGrid').addEventListener('click', e => {
+  const btn = e.target.closest('[data-emp]');
+  if (!btn) return;
+  const ep = btn.dataset.emp;
+  const link = EMPRESS_LINKS[ep];
+  if (link) {
+    closeM($('#mEmp'));
+    window.open(link, '_blank', 'noopener');
+  }
+});
+
+/* Request Router */
 function request(m) {
   if (m.kind === 'direct_link') {
     window.open(m.key, '_blank', 'noopener');
+  } else if (m.kind === 'empress_eps') {
+    openEmpressEps();
   } else if (m.kind === 'episodes') {
     openEps();
-  } else {
+  } else if (m.key) {
     window.open(CFG.bot + encodeURIComponent(m.key), '_blank', 'noopener');
   }
 }
@@ -632,7 +681,7 @@ renderChips();
 renderLib();
 setHero(0);
 autoHero();
-initFirebase();
+startDemoGlobal();
 })();
 </script>
 </body>
